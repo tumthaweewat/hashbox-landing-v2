@@ -426,9 +426,9 @@ $compare = array(
                 <p class="hb-stat__caption">เคส Rank Project</p>
             </div>
             <div class="hb-stat">
-                <span class="hb-stat__value">1&ndash;2<span class="hb-stat__unit">เดือน</span></span>
-                <p class="hb-stat__label">Time-to-rank ในหลายอุตสาหกรรม</p>
-                <p class="hb-stat__caption">ลดจาก ~6 เดือน เมื่อโครงสร้างถูกต้องตั้งแต่ต้น</p>
+                <span class="hb-stat__value">20+<span class="hb-stat__unit">คำค้น</span></span>
+                <p class="hb-stat__label">คำค้นที่ไม่รวมชื่อแบรนด์ อยู่บนหน้าแรก Google ใน 90 วันแรก</p>
+                <p class="hb-stat__caption"><a href="<?php echo esc_url( home_url( '/work/rank-project/#proof' ) ); ?>">เคส Rank Project</a></p>
             </div>
         </div>
         <p style="margin-top:var(--hb-space-5);"><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" class="hb-btn hb-btn--outline">ดูรายละเอียดแต่ละเคส — Nexus Corp, Rank Project, Benjanard Studio &rarr;</a></p>
