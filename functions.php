@@ -1095,7 +1095,7 @@ function hashbox_get_seo_metadata() {
             ),
             'guarantee-terms' => array(
                 'title'       => 'เงื่อนไขการันตี "ไม่โต ไม่จ่าย" บริการรับทำ SEO | Hashbox',
-                'description' => 'เงื่อนไขการันตีฉบับเต็ม: งานเทคนิคผ่านใน 30 วัน · impressions +50% หรือ Top-20 +5 คำใน 90 วัน ไม่ถึงทำต่อฟรีสูงสุด 3 เดือน วัดจาก Search Console ของลูกค้า',
+                'description' => 'งานเทคนิคผ่านใน 30 วัน · ครบ 90 วันหลังผ่าน impressions +50% หรือ Top-20 +5 คำ พลาดทั้งสองเกณฑ์ ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน',
             ),
             'ai-consulting' => array(
                 'title'       => 'ที่ปรึกษา AI สำหรับธุรกิจ · บริการให้คำปรึกษา AI Solution | Hashbox',
@@ -1161,10 +1161,12 @@ function hashbox_get_seo_metadata() {
      * and read this map, and it is also the only source when Rank Math is off.
      * Keep the strings byte-identical to the row and to $desc in
      * page-seo-service.php — the published entry price lives in all three.
+     * No sync writes the title row any more: after a title change here, the
+     * same string is entered by hand in Rank Math for page 179 (2026-12-03).
      */
     if ( 'services/seo' === hashbox_current_request_path() ) {
         return array(
-            'title'       => 'รับทำ SEO สายเทคนิค ติดหน้าแรก Google วัดผลรายวัน | Hashbox',
+            'title'       => 'รับทำ SEO สายเทคนิค วัดผลจาก Search Console ของคุณ | Hashbox',
             'description' => 'รับทำ SEO สายเทคนิค เริ่ม 29,900 บาท/เดือน ตรวจ Technical SEO ฟรีก่อนเซ็นสัญญา · Core Web Vitals, Schema, Local SEO · การันตี "ไม่โต ไม่จ่าย" เก็บข้อมูลอันดับรายวัน',
         );
     }
@@ -3500,7 +3502,7 @@ function hashbox_llms_txt_content() {
         hashbox_llms_page_line( '/services/website-development/wordpress/', 'รับทำเว็บไซต์ WordPress', 'Custom Theme และ Headless (WP + Next.js) การันตี Lighthouse 95+ เมื่อไม่มี heavy plugin · เริ่ม 35,900 บาท' ),
         hashbox_llms_page_line( '/services/website-development/clinic/', 'รับทำเว็บไซต์ คลินิก', 'หน้าหัตถการ โปรไฟล์แพทย์ จองผ่าน LINE OA, PDPA และ Schema · Lighthouse 95+ เริ่ม 35,900 บาท' ),
         hashbox_llms_page_line( '/services/seo/white-hat/', 'รับทำ SEO สายขาว', 'SEO ตามแนวทาง Google — ไม่ซื้อลิงก์ ไม่ปั่นบทความ แก้ technical ก่อน ตรวจย้อนได้ด้วยข้อมูลอันดับรายวัน · เริ่ม 29,900 บาท/เดือน' ),
-        hashbox_llms_page_line( '/services/seo/guarantee-terms/', 'เงื่อนไขการันตี "ไม่โต ไม่จ่าย"', 'งานเทคนิคผ่านใน 30 วัน · impressions +50% หรือ Top-20 +5 คำใน 90 วัน ไม่ถึงทำต่อฟรีสูงสุด 3 เดือน วัดจาก Search Console ของลูกค้า' ),
+        hashbox_llms_page_line( '/services/seo/guarantee-terms/', 'เงื่อนไขการันตี "ไม่โต ไม่จ่าย"', 'งานเทคนิคผ่านใน 30 วัน · ครบ 90 วันหลังผ่าน impressions +50% หรือ Top-20 +5 คำ · พลาดทั้งสองเกณฑ์ ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน · วัดจาก Search Console ของลูกค้า' ),
     ) ) );
     $lines[] = '';
     $tool_lines = array_filter( array(

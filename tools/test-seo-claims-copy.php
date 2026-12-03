@@ -1,0 +1,76 @@
+<?php
+/**
+ * Claims batch 3 (2026-12-03): the /services/seo/ title and every guarantee
+ * summary must match the terms box on /services/seo/#guarantee.
+ *
+ * Rules: Google rankings may be collected daily, AI citations follow the
+ * contract schedule, clients get periodic reports, and when both criteria are
+ * missed 90 days after the technical pass, the next month's fee is waived
+ * until the target is met, for up to 3 months.
+ */
+error_reporting( E_ALL );
+
+function claims_expect( $condition, $message ) {
+    if ( ! $condition ) {
+        throw new RuntimeException( $message );
+    }
+}
+
+function claims_len( $s ) {
+    return preg_match_all( '/./us', $s );
+}
+
+$root  = __DIR__ . '/../';
+$fn    = file_get_contents( $root . 'functions.php' );
+$terms = file_get_contents( $root . 'page-guarantee-terms.php' );
+$seo   = file_get_contents( $root . 'page-seo-service.php' );
+$gbp   = file_get_contents( $root . 'docs/gbp/gbp-content-2026-08-30.md' );
+
+// 1. /services/seo/ title in the meta map. The Rank Math row is edited by
+//    hand after approval, so no theme code may write it.
+$map_start = strpos( $fn, "if ( 'services/seo' === hashbox_current_request_path() ) {" );
+claims_expect( false !== $map_start, 'services/seo meta map entry not found' );
+preg_match( "/'title'\\s*=>\\s*'([^']+)'/u", substr( $fn, $map_start, strpos( $fn, ');', $map_start ) - $map_start ), $m );
+$map_title = isset( $m[1] ) ? $m[1] : '';
+claims_expect( '' !== $map_title, 'services/seo map title not found' );
+claims_expect( false === strpos( $map_title, 'รายวัน' ), 'services/seo title must not claim daily results' );
+claims_expect( 0 === strpos( $map_title, 'รับทำ SEO' ), 'services/seo title must lead with the head term รับทำ SEO' );
+claims_expect( claims_len( $map_title ) <= 60, 'services/seo title must be 60 characters or fewer' );
+claims_expect( false === strpos( $fn, 'hashbox_sync_seo_service_title_rankmath_meta' ), 'no theme sync may write the services/seo title row' );
+
+// 2. Wording that must not come back.
+$retired = array(
+    'functions.php'            => array( $fn, array( 'ไม่ถึงทำต่อฟรี', 'Top-20 +5 คำใน 90 วัน' ) ),
+    'page-guarantee-terms.php' => array( $terms, array( 'ไม่ถึงทำต่อฟรี', 'Top-20 +5 คำใน 90 วัน', 'เราจึงทำเดือนถัดไปให้ฟรี', '<strong>ไม่ถึง:</strong> เดือนถัดไปฟรี', '+5 คำ ใน 90 วัน นับยังไง' ) ),
+    'page-seo-service.php'     => array( $seo, array( 'เราทำต่อให้ฟรีเดือนต่อเดือน', 'เราทำเดือนต่อไปให้ฟรี' ) ),
+    'gbp-content-2026-08-30.md' => array( $gbp, array( 'ไม่ถึง เดือนถัดไปฟรี', 'หน้าสำคัญอยู่ใน index' ) ),
+);
+foreach ( $retired as $file => $pair ) {
+    foreach ( $pair[1] as $old ) {
+        claims_expect( false === strpos( $pair[0], $old ), $file . ' still has: ' . $old );
+    }
+}
+
+// 3. The fee-waiver wording is in every place that summarises the guarantee.
+$waiver = 'ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน';
+claims_expect( 2 === substr_count( $fn, 'พลาดทั้งสองเกณฑ์ ' . $waiver ), 'functions.php: terms meta + llms line must use the fee-waiver wording' );
+claims_expect( false !== strpos( $fn, 'ครบ 90 วันหลังผ่าน' ), 'functions.php: the 90 days must start after the technical pass' );
+claims_expect( 3 <= substr_count( $seo, $waiver ), 'page-seo-service.php: FAQ, tier-2 cell and the terms box must share the fee-waiver wording' );
+claims_expect( false !== strpos( $terms, 'พลาดทั้งสองเกณฑ์ ' . $waiver ), 'guarantee-terms $desc must use the fee-waiver wording' );
+claims_expect( false !== strpos( $terms, '<strong>พลาดทั้งสองเกณฑ์:</strong> ยกเว้นค่าบริการเดือนถัดไป' ), 'guarantee-terms summary box must use the fee-waiver wording' );
+claims_expect( false !== strpos( $terms, 'เมื่อพลาดทั้งสองเกณฑ์ เราจึงยกเว้นค่าบริการเดือนถัดไป' ), 'guarantee-terms FAQ must use the fee-waiver wording' );
+claims_expect( false !== strpos( $gbp, 'ถ้าพลาดทั้งสองเกณฑ์ ' . $waiver ), 'GBP post #1 must use the fee-waiver wording' );
+claims_expect( false !== strpos( $gbp, 'หน้าเงินในขอบเขต index ครบ) ไม่ผ่าน เราแก้ฟรี' ), 'GBP post #1 must scope the index check to money pages' );
+
+// 4. The FAQ uses the same case-by-case KPI band and window as the terms box.
+claims_expect( false === strpos( $seo, 'baseline เกิน 100,000 impressions/เดือน' ), 'page-seo-service.php FAQ still uses the old 100,000/month band' );
+claims_expect( 2 === substr_count( $seo, 'baseline ต่ำกว่า 200 หรือเกิน 100,000 impressions/28 วัน ตกลง KPI รายเคส' ), 'FAQ and terms box on /services/seo/ must share the 200–100,000 per 28 days band' );
+claims_expect( false !== strpos( $terms, '<strong>ชั้นที่ 2 (90 วันหลังชั้น 1 ผ่าน):</strong>' ), 'guarantee-terms summary must say the 90 days start after tier 1 passes' );
+claims_expect( false !== strpos( $terms, '<section class="hb-section" id="tier2">' ) && false !== strpos( $terms, 'เมื่อครบ 90 วันหลังชั้นที่ 1 ผ่าน นับยังไง</h2>' ), 'tier-2 heading must say ผ่าน and keep id tier2' );
+
+// 5. Terms-page meta description fits the 155-character limit.
+preg_match( "/'guarantee-terms' => array\\(\\s*'title'\\s*=>\\s*'[^']+',\\s*'description' => '([^']+)'/u", $fn, $gt );
+claims_expect( isset( $gt[1] ), 'guarantee-terms meta description not found' );
+claims_expect( claims_len( $gt[1] ) <= 155, 'guarantee-terms meta description must be 155 characters or fewer, got ' . claims_len( $gt[1] ) );
+
+echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
