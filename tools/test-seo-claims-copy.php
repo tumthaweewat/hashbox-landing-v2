@@ -48,6 +48,14 @@ claims_expect( 'รับทำ SEO สายเทคนิค ติดตา�
 claims_expect( false === strpos( $h1m[1], 'ติดหน้าแรก' ), 'services/seo H1 must not promise the first page' );
 claims_expect( false === strpos( $h1m[1], 'วัดผลด้วยข้อมูลจริงรายวัน' ), 'services/seo H1 must not use the vague daily-data phrase' );
 
+// 1c. Answer-box definition on /services/seo/ (approved 2026-12-03): no
+//     first-page promise; the approved sentence leads the <strong>.
+preg_match( '/<strong>(บริการรับทำ SEO ของ Hashbox [^<]*)/u', $seo, $defm );
+claims_expect( isset( $defm[1] ), 'services/seo answer-box definition not found' );
+claims_expect( false === strpos( $defm[1], 'ให้ติดหน้าแรก Google' ), 'services/seo definition must not promise the first page of Google' );
+claims_expect( 0 === strpos( $defm[1], 'บริการรับทำ SEO ของ Hashbox ครอบคลุมการปรับโครงสร้างเว็บไซต์ ความเร็ว Schema และเนื้อหา เพื่อให้ Google เข้าใจหน้าเว็บได้ดีขึ้นและเพิ่มโอกาสที่เนื้อหาจะได้รับการอ้างอิงใน AI Search' ), 'services/seo definition must lead with the approved sentence' );
+claims_expect( false !== strpos( $defm[1], 'แบบสายขาว ตรวจย้อนได้ทุกขั้นตอน เริ่มต้น ' ), 'services/seo definition must keep the white-hat, audit-trail and price clause' );
+
 // 2. Wording that must not come back.
 $retired = array(
     'functions.php'            => array( $fn, array( 'ไม่ถึงทำต่อฟรี', 'Top-20 +5 คำใน 90 วัน' ) ),
@@ -83,4 +91,4 @@ preg_match( "/'guarantee-terms' => array\\(\\s*'title'\\s*=>\\s*'[^']+',\\s*'des
 claims_expect( isset( $gt[1] ), 'guarantee-terms meta description not found' );
 claims_expect( claims_len( $gt[1] ) <= 155, 'guarantee-terms meta description must be 155 characters or fewer, got ' . claims_len( $gt[1] ) );
 
-echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1 is the approved wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
+echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1 and answer-box definition are the approved wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
