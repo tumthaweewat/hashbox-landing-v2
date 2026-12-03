@@ -39,7 +39,7 @@ best-seo-agencies-bangkok-2026
 > - **4 of 13 promise page one or Top 10** on their own pages; 3 more offer a *conditional* KPI guarantee (work for free or don't pay if a stated target is missed)
 > - **12 of 13 now offer AI search / GEO** — it is no longer a differentiator; how they *measure* it is
 > - **Only 1 of 13 states in writing that your ranking data stays with you** when the contract ends
-> - When we asked ChatGPT, Gemini, Claude and Perplexity "Which SEO agency in Thailand is the best?" 45 times, the answers were built mostly from directories, press-release pages and agencies' own "top agencies" lists — so an AI recommendation is not independent proof of quality
+> - When we asked ChatGPT, Gemini, Claude, Perplexity and Google AI Mode "Which SEO agency in Thailand is the best?" 45 times in total (15 September–6 October 2026), the answers were built mostly from directories, press-release pages and agencies' own "top agencies" lists — so an AI recommendation is not independent proof of quality
 
 **Disclosure first:** this article is written by Hashbox, and we are in the list. ANGA, Primal, IBEX and Relevant Audience all publish lists that include themselves too. The difference we aim for is that every score below uses the same criteria, every criterion can be checked on the agency's own website, and we show where we score lower. If an agency publishes more information, we will update its score.
 
@@ -85,7 +85,7 @@ A score is not a verdict on the quality of an agency's work — it measures **ho
 
 ## Agency by agency
 
-**1. Hashbox** — [hashbox.co.th/en/seo/](https://hashbox.co.th/en/seo/) · Technical-first SEO from THB 29,900/month (excl. VAT). Starts with a free technical audit before any contract. AI search is included in the retainer. Measured with our own daily rank and AI-citation tracking. Says plainly it does not guarantee rankings, with a conditional "no growth, no pay" KPI. Reporting history belongs to the client. **Where we score lower:** our case study shows numbers but not the client's real name, and we are a small team — not the right fit if you need a 30-person team on retainer.
+**1. Hashbox** — [hashbox.co.th/en/seo/](https://hashbox.co.th/en/seo/) · Technical-first SEO from THB 29,900/month (excl. VAT). Starts with a free technical audit before any contract. AI search is included in the retainer. We track Google rankings daily, collect AI citation data on the schedule agreed in each contract, and send clients periodic reports. Says plainly it does not guarantee rankings, with a conditional "no growth, no pay" KPI. Reporting history belongs to the client. **Where we score lower:** our case study shows numbers but not the client's real name, and we are a small team — not the right fit if you need a 30-person team on retainer.
 
 **2. Relevant Audience** — relevantaudience.com/seo-thailand/ · The most transparent pricing in the list: SEO ranges of THB 20,000–150,000+/month with a typical campaign at 40,000–60,000, and GEO at 30,000–120,000/month. States that nobody can honestly guarantee a position or a date. Technical SEO first, real-time dashboard, named case (Decathlon). No written statement on data ownership; "no lock-in contract" is stated.
 
@@ -132,7 +132,7 @@ What makes the price differ: how many pages and keywords are in scope, how broke
 ## Ranking guarantees: what the wording actually means
 
 - **Promises page one / Top 10 on the agency's own page:** Metier ("Top 10 within 90 days"), IBEX ("Page 1 Guarantee within 90 days"), MakeWebEasy (at least four Top-10 keywords in the 12-month package) and Cotactic ("page one in 6 months" listed as a package item)
-- **Conditional KPI guarantee** — a stated target, and you don't pay or they keep working for free if it's missed: Primal, Minimice, Hashbox
+- **Conditional KPI guarantee** — a stated target with a written consequence if it's missed. Primal and Minimice: you don't pay or they keep working for free. Hashbox: technical work must pass within 30 days; 90 days after that pass, if impressions for the agreed keywords grow by less than 50% and Top-20 keywords increase by fewer than 5, the next month's service fee is waived until the target is met, for up to 3 months ([full conditions](https://hashbox.co.th/en/seo/))
 - **Explicitly no ranking guarantee:** Hashbox, WarriorSEO, Relevant Audience
 
 A page-one promise is the claim to read most carefully: ask *which* keywords (low-competition terms with no searches are easy), how "page one" is measured and on what day, and what happens if it isn't reached. A conditional KPI guarantee is easier to check because the target and the consequence are written down.
@@ -141,7 +141,7 @@ A page-one promise is the claim to read most carefully: ask *which* keywords (lo
 
 ## What AI assistants say when you ask "Which SEO agency in Thailand is the best?"
 
-We track AI answers daily. Between 15 September and 6 October 2026 we asked this exact question **45 times** across ChatGPT, Gemini, Claude, Perplexity and Google AI Mode. The sources the answers cited most:
+For this study, we collected **45 answers** to this exact question across five platforms — ChatGPT, Gemini, Claude, Perplexity and Google AI Mode — between 15 September and 6 October 2026. The sources the answers cited most:
 
 | Source | Times cited | What it is |
 |---|---|---|

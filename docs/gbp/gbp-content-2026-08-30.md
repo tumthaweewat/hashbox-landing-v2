@@ -1,6 +1,6 @@
 # Google Business Profile — ชุดก๊อปวาง (30 ส.ค. 2026)
 
-> **สถานะ 30 ส.ค.:** ข้อ 1 หมวด ✅ · ข้อ 2 บริการ 5 ✅ · ข้อ 6 description ✅ · ข้อ 4 โพสต์ #1 ✅ เผยแพร่แล้ว · โพสต์ #2 ✅ Scheduled 6 ก.ย. · #3 ✅ Scheduled 15 ก.ย. · #4 ✅ Scheduled 22 ก.ย. 10:00 (ทุกโพสต์มีปุ่ม Learn more, ยังไม่มีรูป) — Claude ใส่ให้แล้ว · **เหลือ Tum:** รูป (ข้อ 5 — 6 ไฟล์ส่งให้แล้ว) + เปิดโพสต์ที่ตั้งเวลาไว้แล้วเพิ่มรูป, รีวิว · Q&A ข้อ 3 ทำไม่ได้ (โปรไฟล์ไม่มี section Q&A)
+> **สถานะ 30 ส.ค.:** ข้อ 1 หมวด ✅ · ข้อ 2 บริการ 5 ✅ · ข้อ 6 description ✅ · ข้อ 4 โพสต์ #1 ✅ เผยแพร่แล้ว · โพสต์ #2 ✅ Scheduled 6 ก.ย. · #3 ✅ Scheduled 15 ก.ย. · #4 ✅ Scheduled 22 ก.ย. 10:00 (ทุกโพสต์มีปุ่ม Learn more, ยังไม่มีรูป) — Claude ใส่ให้แล้ว · **เหลือ Tum:** รูป (ข้อ 5 — 6 ไฟล์ส่งให้แล้ว) + เปิดโพสต์ที่ตั้งเวลาไว้แล้วเพิ่มรูป, รีวิว · Q&A ข้อ 3 ทำไม่ได้ (โปรไฟล์ไม่มี section Q&A) · **3 ธ.ค. 2569:** QA ยืนยันว่าไม่พบช่อง Q&A บนโปรไฟล์ Hashbox Studio ทั้งใน Google Search และ Maps และ Google เลิก Q&A API ตั้งแต่ 3 พ.ย. 2025 จึงลง Q2 ไม่ได้ เก็บข้อความ Q&A ไว้เป็นต้นฉบับ
 
 ทุกตัวเลข = ตัวเลขบนเว็บ ณ วันนี้ ถ้าเว็บเปลี่ยนราคา ต้องแก้ที่นี่ด้วย (กติกา entity ตรงกันทุกแหล่ง)
 ลำดับทำ: 1 หมวด (3 นาที) → 2 บริการ (15) → 3 Q&A (10) → 4 โพสต์ #1 (5) → รูป → โพสต์ที่เหลือสัปดาห์ละ 1
@@ -20,7 +20,7 @@
 | รับทำเว็บไซต์ SEO-Ready | เริ่มต้น ฿35,900 | เว็บไซต์ที่พร้อมติด Google และ AI Search ตั้งแต่วันเปิดตัว — Lighthouse 95+ การันตี, Core Web Vitals เขียว, Schema ครบ, รองรับไทย/อังกฤษ, LINE + PDPA ส่งมอบพร้อม source code · Landing 35,900 / Corporate 80,000 / E-commerce 350,000 |
 | รับทำ SEO | เริ่มต้น ฿29,900/เดือน | แก้โครงสร้าง ความเร็ว และ Schema ก่อนต่อยอด content, Local SEO และ CRO · ทีม Hashbox เก็บอันดับ Google ทุกวัน เก็บข้อมูลการอ้างอิงจาก AI ตามรอบที่ตกลงในสัญญา และสรุปผลให้ลูกค้าเป็นรอบ · การันตี "ไม่โต ไม่จ่าย" ตามเงื่อนไขการันตี SEO ของ Hashbox https://hashbox.co.th/services/seo/guarantee-terms/ |
 | ที่ปรึกษา AI สำหรับธุรกิจ | เริ่มต้น ฿60,000 | บริการให้คำปรึกษา AI Solution ถึง production: LINE Chatbot, RAG Knowledge Base, AI Agent, Workflow Automation — ประเมิน ROI ก่อนลงมือ PDPA-ready ส่งมอบ source code + knowledge transfer · คุยประเมินโอกาสฟรี 30 นาที |
-| รับทำ AI Search (GEO) | รวมใน SEO retainer / quote | ทำให้แบรนด์ถูก Google AI Overview, ChatGPT, Perplexity, Gemini อ้างอิง: AI audit → entity + Schema + llms.txt → เนื้อหาตอบก่อน → citation ภายนอก → track AI Overview รายวัน · เช็คเว็บฟรีที่ hashbox.co.th/geo-checker/ |
+| รับทำ AI Search (GEO) | รวมใน SEO retainer / quote | ทำให้แบรนด์ถูก Google AI Overview, ChatGPT, Perplexity, Gemini อ้างอิง: AI audit → entity + Schema + llms.txt → เนื้อหาตอบก่อน → citation ภายนอก → เก็บข้อมูลการอ้างอิงจาก AI ตามรอบที่ตกลงในสัญญา · เช็คเว็บฟรีที่ hashbox.co.th/geo-checker/ |
 | รับทำ Workflow Automation n8n | quote หลังคุยโจทย์ | วาง workflow อัตโนมัติด้วย n8n เชื่อม LINE, Google Sheets, CRM, อีเมล และ AI — ลดงานซ้ำของทีม ส่งมอบพร้อมเอกสารและสอนทีมดูแลต่อเอง |
 
 ## 3. Q&A (ถาม-ตอบเอง 5 ข้อ — ตั้งคำถามจากบัญชีส่วนตัว ตอบจากบัญชีธุรกิจ)
@@ -29,13 +29,13 @@
 เริ่มต้น 29,900 บาท/เดือน (ไม่รวม VAT) retainer ขั้นต่ำ 3 เดือน quote สุดท้ายออกหลัง SEO Audit ฟรี — รายละเอียดและสิ่งที่รวมอยู่ที่ hashbox.co.th/services/seo/
 
 **Q2: การันตี "ไม่โต ไม่จ่าย" คืออะไร?**
-ชั้นที่ 1: งานเทคนิคผ่านใน 30 วัน (Core Web Vitals เขียว, Lighthouse 90+, Schema ผ่าน, index ครบ) ไม่ผ่านแก้ฟรี · ชั้นที่ 2: impressions ของคีย์เวิร์ดที่ตกลง +50% หรือ Top-20 +5 คำใน 90 วัน ไม่ถึงทำต่อฟรีสูงสุด 3 เดือน วัดจาก Search Console ของลูกค้า — เงื่อนไขเต็ม hashbox.co.th/services/seo/guarantee-terms/
+ชั้นที่ 1: งานเทคนิคผ่านใน 30 วัน (Core Web Vitals เขียว, Lighthouse 90+, Schema ผ่าน, หน้าเงินในขอบเขต index ครบ) ไม่ผ่านแก้ฟรี · ชั้นที่ 2: เมื่อครบ 90 วันหลังชั้นที่ 1 ผ่าน impressions ของคีย์เวิร์ดที่ตกลง +50% หรือ Top-20 +5 คำ พลาดทั้งสองเกณฑ์ ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน วัดจาก Search Console ของลูกค้า — เงื่อนไขเต็ม hashbox.co.th/services/seo/guarantee-terms/
 
 **Q3: ทำเว็บไซต์ใช้เวลานานแค่ไหน?**
 Landing page 2–3 สัปดาห์ · Corporate 4–6 สัปดาห์ · E-commerce 6–10 สัปดาห์ ทุกเว็บผ่าน build gate Lighthouse 95+ ก่อน deploy และรวม monitoring 30 วันหลังเปิด
 
 **Q4: Hashbox ทำ SEO สายขาวเท่านั้นใช่ไหม?**
-ใช่ — ทำตามแนวทาง Google เท่านั้น ไม่ซื้อลิงก์ ไม่ปั่นบทความ ไม่ cloaking ทุกงานตรวจย้อนได้ด้วยข้อมูลอันดับรายวันที่ลูกค้าเห็นเอง
+ใช่ — ทำตามแนวทาง Google เท่านั้น ไม่ซื้อลิงก์ ไม่ปั่นบทความ ไม่ cloaking ทุกงานตรวจย้อนได้ ทีม Hashbox เก็บอันดับ Google ทุกวัน และสรุปผลให้ลูกค้าเป็นรอบ
 
 **Q5: AI Search / GEO คืออะไร ต่างจาก SEO ยังไง?**
 SEO = ติดอันดับใน 10 ลิงก์ · AI Search (GEO) = ถูก AI อ้างอิงในคำตอบของ Google AI Overview, ChatGPT, Perplexity เราทำทั้งสองอย่างและวัดผลด้วยระบบ track ของตัวเอง ลองเช็คเว็บฟรีที่ hashbox.co.th/geo-checker/
@@ -80,7 +80,7 @@ GEO Readiness Checker — ใส่ URL แล้วได้คะแนน 0�
 
 ## 5. รูป (5–10 รูป — ไม่ใช่ stock)
 - โลโก้ (สี่เหลี่ยม 720×720) · รูปปก (1024×576) — จากเว็บ
-- หน้าจอ dashboard Signal (อันดับ + AI citation รายวัน) — จุดขายที่คนอื่นไม่มี
+- หน้าจอ dashboard Signal (อันดับ Google รายวัน + ข้อมูลการอ้างอิงจาก AI ตามรอบที่ตกลงในสัญญา) — จุดขายที่คนอื่นไม่มี
 - หน้าจอ PageSpeed 98 ของ hashbox.co.th
 - หน้าจอ section การันตี · หน้าจอ GEO checker
 - ทีม/โต๊ะทำงาน 1–2 รูป ถ้ามี
