@@ -56,6 +56,32 @@ claims_expect( false === strpos( $defm[1], 'ให้ติดหน้าแร
 claims_expect( 0 === strpos( $defm[1], 'บริการรับทำ SEO ของ Hashbox ครอบคลุมการปรับโครงสร้างเว็บไซต์ ความเร็ว Schema และเนื้อหา เพื่อให้ Google เข้าใจหน้าเว็บได้ดีขึ้นและเพิ่มโอกาสที่เนื้อหาจะได้รับการอ้างอิงใน AI Search' ), 'services/seo definition must lead with the approved sentence' );
 claims_expect( false !== strpos( $defm[1], 'แบบสายขาว ตรวจย้อนได้ทุกขั้นตอน เริ่มต้น ' ), 'services/seo definition must keep the white-hat, audit-trail and price clause' );
 
+// 1d. Timing FAQ and intro (draft 2026-12-03). The visible FAQ and FAQPage
+//     JSON-LD both read $faqs, so checking the array covers both.
+claims_expect( false === strpos( $seo, 'ทำ SEO ให้ติดหน้าแรก Google ใช้เวลากี่เดือน?' ), 'timing FAQ must not ask about reaching the first page' );
+claims_expect( false !== strpos( $seo, "'q' => 'เริ่มเห็นอันดับ Google เปลี่ยนแปลงได้เมื่อไร และขึ้นอยู่กับอะไรบ้าง?'" ), 'timing FAQ question must use the QA wording' );
+preg_match( "/'q' => 'เริ่มเห็นอันดับ Google[^']*', 'a' => '([^']+)'/u", $seo, $tfaq );
+claims_expect( isset( $tfaq[1] ), 'timing FAQ answer not found' );
+claims_expect( 'อันดับอาจเริ่มขยับต่างเวลากัน ขึ้นอยู่กับสภาพเว็บ เนื้อหา และการแข่งขันของคำค้น ทีมติดตามอันดับ Google ทุกวัน และใช้ข้อมูลจาก Search Console ดูจำนวนครั้งที่เว็บแสดงผลกับจำนวนคำค้นใน 20 อันดับแรก ส่วนรอบประเมินตามการันตีอธิบายไว้ในข้อถัดไป' === $tfaq[1], 'timing FAQ answer must match the approved short answer exactly' );
+// The guarantee numbers live in the next FAQ, which the short answer points to.
+preg_match_all( "/array\( 'q' => '([^']+)', 'a' => '([^']+)' \)/u", $seo, $all_faqs, PREG_SET_ORDER );
+foreach ( $all_faqs as $k => $row ) {
+    if ( 0 === strpos( $row[1], 'เริ่มเห็นอันดับ Google' ) ) {
+        $timing_index = $k;
+    }
+}
+claims_expect( isset( $timing_index, $all_faqs[ $timing_index + 1 ] ), 'a FAQ must follow the timing FAQ' );
+$next_faq = $all_faqs[ $timing_index + 1 ];
+claims_expect( 0 === strpos( $next_faq[1], 'การันตี "ไม่โต ไม่จ่าย"' ), 'the FAQ after the timing FAQ must be the guarantee FAQ' );
+foreach ( array( 'งานเทคนิคผ่านใน 30 วัน', 'หลังจากนั้นนับ 90 วัน', 'ไม่เพิ่ม 50%', 'คำใน Top-20 ไม่เพิ่ม 5 คำ', 'ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน' ) as $need ) {
+    claims_expect( false !== strpos( $next_faq[2], $need ), 'guarantee FAQ must state the approved timeline: ' . $need );
+}
+preg_match( '/<p class="hb-hero__sub">([^<]+)<\/p>/u', $seo, $intro );
+claims_expect( isset( $intro[1] ), 'services/seo intro paragraph not found' );
+claims_expect( 0 !== strpos( $intro[1], 'บริการรับทำ SEO ของ Hashbox' ), 'intro must not open with the same words as the definition box' );
+claims_expect( false === strpos( $intro[1], 'ไม่ได้แค่ติดอันดับ' ), 'intro must not imply a ranking outcome' );
+claims_expect( 1 === substr_count( $seo, '>บริการรับทำ SEO ของ Hashbox' ), 'only the definition box may open a block with บริการรับทำ SEO ของ Hashbox' );
+
 // 2. Wording that must not come back.
 $retired = array(
     'functions.php'            => array( $fn, array( 'ไม่ถึงทำต่อฟรี', 'Top-20 +5 คำใน 90 วัน' ) ),
@@ -91,4 +117,4 @@ preg_match( "/'guarantee-terms' => array\\(\\s*'title'\\s*=>\\s*'[^']+',\\s*'des
 claims_expect( isset( $gt[1] ), 'guarantee-terms meta description not found' );
 claims_expect( claims_len( $gt[1] ) <= 155, 'guarantee-terms meta description must be 155 characters or fewer, got ' . claims_len( $gt[1] ) );
 
-echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1 and answer-box definition are the approved wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
+echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1, answer-box definition, timing FAQ and intro use approved or QA wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
