@@ -431,7 +431,7 @@ $compare = array(
                 <p class="hb-stat__caption"><a href="<?php echo esc_url( home_url( '/work/rank-project/#proof' ) ); ?>">เคส Rank Project</a></p>
             </div>
         </div>
-        <p style="margin-top:var(--hb-space-5);"><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" class="hb-btn hb-btn--outline">ดูรายละเอียดแต่ละเคส — Nexus Corp, Rank Project, Benjanard Studio &rarr;</a></p>
+        <p style="margin-top:var(--hb-space-5);"><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" class="hb-btn hb-btn--outline hb-seo-case-list-link">ดูรายละเอียดแต่ละเคส — Nexus Corp, Rank Project, Benjanard Studio &rarr;</a></p>
     </div>
 </section>
 

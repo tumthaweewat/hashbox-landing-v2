@@ -114,6 +114,17 @@ img {
     color: var(--hb-text-muted);
 }
 
+@media (max-width: 768px) {
+    .hb-seo-case-list-link {
+        max-width: 100%;
+        height: auto;
+        min-height: 2.75rem;
+        line-height: var(--hb-leading-snug);
+        white-space: normal;
+        text-align: center;
+    }
+}
+
 /* =============================================
    UTILITY
    ============================================= */
