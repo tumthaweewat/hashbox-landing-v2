@@ -150,8 +150,11 @@ function hashbox_enqueue_assets() {
         }
     }
 
-    // Legacy theme stylesheet (loads last — kept so WP recognizes theme)
-    wp_enqueue_style( 'hashbox-style', get_stylesheet_uri(), array( $prev ), $version );
+    // Legacy theme stylesheet (loads last — kept so WP recognizes theme).
+    // Versioned by file mtime: the CDN caches style.css for a year, so a
+    // fixed theme Version would keep serving the old file after a deploy.
+    $style_file = get_stylesheet_directory() . '/style.css';
+    wp_enqueue_style( 'hashbox-style', get_stylesheet_uri(), array( $prev ), file_exists( $style_file ) ? filemtime( $style_file ) : $version );
     if ( is_front_page() ) {
         wp_enqueue_style( 'hashbox-contact-v3', $theme_uri . '/css/contact-v3.css', array( 'hashbox-style' ), filemtime( get_template_directory() . '/css/contact-v3.css' ) );
         wp_enqueue_style( 'hashbox-faq-typography', $theme_uri . '/css/faq-typography.css', array( 'hashbox-style' ), filemtime( get_template_directory() . '/css/faq-typography.css' ) );
