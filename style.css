@@ -103,6 +103,17 @@ img {
 
 /* End of homepage base rules. */
 
+/* Case links on the Thai SEO service page. */
+.page-template-page-seo-service .hb-stat__caption > a,
+.page-template-page-seo-service #guarantee .hb-section__sub > a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.page-template-page-seo-service .hb-stat__caption > a {
+    color: var(--hb-text-muted);
+}
+
 /* =============================================
    UTILITY
    ============================================= */
