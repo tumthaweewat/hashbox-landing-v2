@@ -82,6 +82,17 @@ claims_expect( 0 !== strpos( $intro[1], 'บริการรับทำ SEO �
 claims_expect( false === strpos( $intro[1], 'ไม่ได้แค่ติดอันดับ' ), 'intro must not imply a ranking outcome' );
 claims_expect( 1 === substr_count( $seo, '>บริการรับทำ SEO ของ Hashbox' ), 'only the definition box may open a block with บริการรับทำ SEO ของ Hashbox' );
 
+// 1e. Third result stat (approved 2026-12-03): the unsourced time-to-rank
+//     claim is gone and the Rank Project figure reads exactly as approved.
+claims_expect( false === strpos( $seo, 'Time-to-rank' ), 'services/seo must not show the unsourced Time-to-rank stat' );
+claims_expect( false === strpos( $seo, 'ลดจาก ~6 เดือน' ), 'services/seo must not show the unsourced ~6 months caption' );
+$stat3 = '<span class="hb-stat__value">20+<span class="hb-stat__unit">คำค้น</span></span>' . "\n"
+    . '                <p class="hb-stat__label">คำค้นที่ไม่รวมชื่อแบรนด์ อยู่บนหน้าแรก Google ใน 90 วันแรก</p>' . "\n"
+    . '                <p class="hb-stat__caption"><a href="<?php echo esc_url( home_url( \'/work/rank-project/#proof\' ) ); ?>">เคส Rank Project</a></p>';
+claims_expect( 1 === substr_count( $seo, $stat3 ), 'third result stat must match the approved wording and case link exactly' );
+preg_match( '/<p class="hb-stat__label">คำค้นที่ไม่รวมชื่อแบรนด์[^<]*<\/p>/u', $seo, $stat3_label );
+claims_expect( isset( $stat3_label[0] ) && false === strpos( $stat3_label[0], 'ขึ้นหน้าแรก' ) && false === strpos( $stat3_label[0], 'ติดหน้าแรก' ), 'third stat label must say อยู่ only, not ขึ้น/ติดหน้าแรก' );
+
 // 2. Wording that must not come back.
 $retired = array(
     'functions.php'            => array( $fn, array( 'ไม่ถึงทำต่อฟรี', 'Top-20 +5 คำใน 90 วัน' ) ),
@@ -117,4 +128,4 @@ preg_match( "/'guarantee-terms' => array\\(\\s*'title'\\s*=>\\s*'[^']+',\\s*'des
 claims_expect( isset( $gt[1] ), 'guarantee-terms meta description not found' );
 claims_expect( claims_len( $gt[1] ) <= 155, 'guarantee-terms meta description must be 155 characters or fewer, got ' . claims_len( $gt[1] ) );
 
-echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1, answer-box definition, timing FAQ and intro use approved or QA wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
+echo "Claims copy: /services/seo/ title has no daily-results claim and no theme sync; H1, answer-box definition, timing FAQ, intro and third stat use approved or QA wording; guarantee summaries, FAQ and GBP post #1 use the fee-waiver terms; terms meta within 155.\n";
