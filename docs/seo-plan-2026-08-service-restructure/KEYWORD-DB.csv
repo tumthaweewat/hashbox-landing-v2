@@ -1,10 +1,10 @@
 score,group,keyword,lang,intent,cluster,rank_2026-08-28,landing_page,serp_owner,business_value,rank_opportunity,ai_gap,readiness,content_action,workstream,status,impr_28d,pos_28d
-49,Win,ai consulting bangkok,en,commercial,ai-consulting-en,14,/en/ai-consulting/,map 100%,5,5,5,4,B5 answer-first list + GBP,B5,onsite done 2026-08-29,95,9.8
+49,Win,ai consulting bangkok,en,commercial,ai-consulting-en,14,/en/ai-consulting/,map 100%,5,5,5,4,B5 answer-first list + GBP | 2026-12-10 proposed: คงเจ้าของ EN เฝ้าดูหน้าภาษาไทยและบทความเปรียบเทียบ,B5,onsite done 2026-08-29,70,51.2
 49,Win,ai consulting companies bangkok,en,commercial,ai-consulting-en,16,/en/ai-consulting/,map 100%,5,5,5,4,B5 + C3 listicle | listicle /en/ page 270 live,C3,onsite done 2026-08-29 (post 251 -> page 270 /en/ 2026-08-31),86,13.0
-49,Win,ai consultant bangkok,en,commercial,ai-consulting-en,18,/en/ai-consulting/,map 100%,5,5,5,4,B5 + GBP,B5,onsite done 2026-08-29,101,13.4
+49,Win,ai consultant bangkok,en,commercial,ai-consulting-en,18,/en/ai-consulting/,map 100%,5,5,5,4,B5 + GBP | 2026-12-10 proposed: คงเจ้าของ EN เฝ้าดูหน้าภาษาไทย,B5,onsite done 2026-08-29,83,51.0
 49,Win,ai consulting companies thailand,en,commercial,ai-consulting-en,23,/en/ai-consulting-companies-thailand-2026/,map 100%,5,5,5,4,"C3 listicle (AIO 25 sources, none us) | listicle /en/ page 270 live",C3,"onsite done 2026-08-29 (post 251 -> page 270 /en/ 2026-08-31) | owner -> listicle 2026-09-04 (audit: thailand/company variants to listicle, bangkok variants stay /en/ai-consulting/)",52,44.5
-45,Defend,บริการให้คำปรึกษา ai solution,th,commercial,ai-consulting,9,/ai-solution-consulting-guide-2026/,organic,5,4,4,5,H2 variant on post 170 + link from service page,B3,onsite done 2026-08-29 | 2026-10-07 owner confirmed (content map),254,35.3
-45,Win,ที่ปรึกษา ai ไทย,th,commercial,ai-consulting,14,/services/ai-consulting/,organic,5,5,3,4,refresh service page template (B3) + footer/nav links,B3,onsite done 2026-08-29,12,15.2
+45,Defend,บริการให้คำปรึกษา ai solution,th,commercial,ai-consulting,9,/ai-solution-consulting-guide-2026/,organic,5,4,4,5,H2 variant on post 170 + link from service page | 2026-12-10 proposed: คงเจ้าของตาม §6.2 แก้การทับซ้อนของ metadata,B3,onsite done 2026-08-29 | 2026-10-07 owner confirmed (content map),255,39.3
+45,Win,ที่ปรึกษา ai ไทย,th,commercial,ai-consulting,14,/services/ai-consulting/,organic,5,5,3,4,refresh service page template (B3) + footer/nav links | 2026-12-10 proposed: คงเจ้าของ ปริมาณแสดงต่ำ เฝ้าดู,B3,onsite done 2026-08-29,2,5.5
 44,Build,รับทำ seo technical audit,th,transactional,seo,31,/seo-audit/,-,5,5,3,3,sitemap + title 'รับทำ Technical SEO Audit',A7,onsite done 2026-08-29,14,36.5
 43,Build,รับทำ n8n,th,transactional,n8n,-,/services/n8n-automation/,-,5,3,5,4,B4 + footer + A6 links from post 196,B4,onsite done 2026-08-29,,
 43,Build,ai consulting thailand,en,commercial,ai-consulting-en,-,/en/ai-consulting-companies-thailand-2026/,map 33%,5,3,5,4,B5 H2 exact + C3,B5,"onsite done 2026-08-29 | owner -> listicle 2026-09-04 (audit: thailand/company variants to listicle, bangkok variants stay /en/ai-consulting/)",10,4.3
@@ -13,8 +13,8 @@ score,group,keyword,lang,intent,cluster,rank_2026-08-28,landing_page,serp_owner,
 42,Defend,ปรึกษาทำระบบ ai solution สำหรับธุรกิจ,th,commercial,ai-consulting,3,/ai-solution-consulting-guide-2026/,video 67%,5,3,4,5,CTR fix (same page),F1,onsite done 2026-08-29,291,29.4
 41,Win,local seo bangkok,en,commercial,seo,13,/local-seo-bangkok-b2b-2026/,-,4,5,3,4,post 92 answer-first + Local SEO section on /services/seo/,A7,onsite done 2026-08-29,26,49.3
 41,Build,รับทำ seo audit,th,transactional,seo,49,/seo-audit/,-,5,4,3,3,same as above,A7,onsite done 2026-08-29,4,53.8
-41,Build,รับทำ ai search,th,transactional,ai-search,-,/services/ai-search/,-,5,3,5,2,C1 new money page,C1,live 2026-08-29,,
-41,Build,ที่ปรึกษา ai สำหรับธุรกิจ,th,commercial,ai-consulting,-,/services/ai-consulting/,video 75%,5,3,4,4,B3 H1 exact + video,B3,onsite done 2026-08-29,93,27.2
+41,Build,รับทำ ai search,th,transactional,ai-search,-,/services/ai-search/,-,5,3,5,2,C1 new money page | 2026-12-10 proposed: เสนอรีเฟรชลิงก์และลำดับหลักฐาน คงหน้าเจ้าของ,C1,live 2026-08-29,341,29.1
+41,Build,ที่ปรึกษา ai สำหรับธุรกิจ,th,commercial,ai-consulting,-,/services/ai-consulting/,video 75%,5,3,4,4,B3 H1 exact + video | 2026-12-10 proposed: คงเจ้าของ ดูการทับซ้อนกับคู่มือ,B3,onsite done 2026-08-29,77,39.5
 41,Build,รับทำเว็บไซต์ seo,th,transactional,website,-,/services/website-development/,-,5,3,4,4,B2 H1 'รับทำเว็บไซต์ SEO-Ready…',B2,onsite done 2026-08-29,,
 39,Build,รับทำเว็บไซต์ ราคา,th,commercial,website,-,/รับทำเว็บไซต์-ราคา-2026/,-,5,3,4,2,"C5 pricing guide + FAQ '35,900' in FAQPage",C5,live 2026-08-29 (post 249),,
 39,Build,line chatbot ราคา,th,commercial,ai-consulting,-,post 69,-,4,4,3,5,"post 69 has 60,000 price — add FAQ 'ราคา' + title",F2,onsite done 2026-08-29,,
@@ -22,12 +22,12 @@ score,group,keyword,lang,intent,cluster,rank_2026-08-28,landing_page,serp_owner,
 37,Build,ai seo,th,commercial,ai-search,-,/services/ai-search/,-,4,3,5,2,C1,C1,live 2026-08-29,,
 37,Build,geo agency,en,commercial,ai-search,-,/en/ai-search/,-,4,3,5,2,C1,C1,EN page live 2026-08-29 (page 261),,
 37,Build,บริการ n8n,th,commercial,n8n,-,/services/n8n-automation/,video 100%,4,3,4,4,B4 H2 variant + footer link + video,B4,onsite done 2026-08-29,,
-37,Build,ผู้ให้บริการโซลูชัน ai,th,commercial,ai-consulting,-,/services/ai-consulting/,-,4,3,4,4,B3 H2 variant,B3,onsite done 2026-08-29,,
+37,Build,ผู้ให้บริการโซลูชัน ai,th,commercial,ai-consulting,-,/services/ai-consulting/,-,4,3,4,4,B3 H2 variant | 2026-12-10 proposed: คำร่วมในหัวข้อเดิม ติดตาม,B3,onsite done 2026-08-29,1,29.0
 37,Build,รับทำ ai prototype,th,transactional,ai-consulting,-,post 224,video 67%,4,3,4,4,post 224 CTA + B3 bullet + video,A6,onsite done 2026-08-29,,
 37,Build,รับทำ ai tool,th,transactional,ai-consulting,-,post 224,video 100%,4,3,4,4,same + video,E2,onsite done 2026-08-29,31,44.5
 37,Build,รับทำ seo,th,transactional,seo,-,/services/seo/,map 100%,5,1,5,4,B1 template + footer + GBP; head term,B1,onsite done 2026-08-29,,
 37,Build,รับวางระบบ n8n,th,transactional,n8n,-,/services/n8n-automation/,video 100%,4,3,4,4,B4 H2 + video,B4,onsite done 2026-08-29,,
-37,Build,ให้คำปรึกษา ai,th,commercial,ai-consulting,-,/services/ai-consulting/,video 100%,4,3,4,4,B3 H2 variant + video,B3,onsite done 2026-08-29,10,45.9
+37,Build,ให้คำปรึกษา ai,th,commercial,ai-consulting,-,/services/ai-consulting/,video 100%,4,3,4,4,B3 H2 variant + video | 2026-12-10 proposed: เสนอรีเฟรชคำบริการและเพิ่มหลักฐานใกล้หัวข้อ,B3,onsite done 2026-08-29,41,22.1
 37,Build,ai services bangkok,en,commercial,ai-consulting-en,-,/en/ai-consulting/,-,4,3,4,4,B5 H2 variant,B5,onsite done 2026-08-29,61,41.6
 37,Build,geo คือ,th,informational,ai-search,-,/geo-ai-search-optimization-2026/,-,3,4,4,5,post 66 answer-first + CTA → C1 (156 impr/mo biggest non-brand),A6,onsite done 2026-08-29,,
 37,Build,geo คืออะไร,th,informational,ai-search,-,/geo-ai-search-optimization-2026/,-,3,4,4,5,same,A6,onsite done 2026-08-29,,
@@ -69,7 +69,7 @@ score,group,keyword,lang,intent,cluster,rank_2026-08-28,landing_page,serp_owner,
 36,Build,technical seo agency thailand,en,commercial,seo,-,/en/seo/,-,4,3,3,4,/en/seo/ H1 Technical-first SEO agency + guide post link,C,EN page live 2026-08-29 (page 260),,
 34,Build,google ai mode คืออะไร,th,informational,ai-search,-,/google-ai-mode-คืออะไร-2026/,-,3,3,5,4,C4 synonym post (post 18) → /services/ai-search/,C4,published 2026-08-30,,
 33,Build,aeo คืออะไร,th,informational,ai-search,-,/aeo-คืออะไร-2026/,-,3,3,5,4,C4 synonym post (post 19) → /services/ai-search/,C4,published 2026-08-30,,
-45,Win,บริการให้คำปรึกษา ai solution,th,commercial,ai-consulting,62,/services/ai-consulting/,-,5,4,4,4,H1/title/answer now carry phrase (2026-08-29) — was unowned; 124 impr pos 62,B4,"onsite done 2026-08-29 | 2026-10-07 SUPERSEDED: owner = post 170 (#12 on 10-07; service page not in top 20) — service H1 keeps the phrase from 08-29, do not add more; review 2026-11-03",124,62.2
+45,Win,บริการให้คำปรึกษา ai solution,th,commercial,ai-consulting,62,/services/ai-consulting/,-,5,4,4,4,H1/title/answer now carry phrase (2026-08-29) — was unowned; 124 impr pos 62 | 2026-12-10 proposed: คงสถานะ superseded และค่าประวัติ ระบุแถว 6 เป็นเจ้าของใช้งานเพียงแถวเดียว,B4,"onsite done 2026-08-29 | 2026-10-07 SUPERSEDED: owner = post 170 (#12 on 10-07; service page not in top 20) — service H1 keeps the phrase from 08-29, do not add more; review 2026-11-03",124,62.2
 38,Build,ปรึกษา ai transformation,th,commercial,ai-consulting,64,/services/ai-consulting/,-,4,3,4,4,H2 variant + FAQ (exists); candidate enterprise section,B4,onsite done 2026-08-29 | 2026-09-08 audit: post 220 held #18 then fell out (informational vs service intent) -> service page owns; enterprise section added (#ai-transformation); dup post-220 row removed,29,63.7
 30,Build,การันตี seo,th,commercial,seo,-,/services/seo/guarantee-terms/,-,3,3,3,4,terms page (page 268) + /services/seo/#guarantee summary,B1,published 2026-08-29,,
 40,Build,ค่าจ้าง seo,th,commercial,seo,-,/ค่าจ้าง-seo-2026/,map (รับทำ seo),4,4,4,4,pricing guide post 272 — evidence จาก research post 250,C5,live 2026-08-31 (post 272),,
@@ -85,3 +85,10 @@ score,group,keyword,lang,intent,cluster,rank_2026-08-28,landing_page,serp_owner,
 31,Build,ตัวอย่างบทความ seo,th,informational,seo,-,/ตัวอย่างบทความ-seo-2026/,-,3,2,3,4,คำถามจริง ×3 · 5 แบบ + ตัวอย่างจริงของเราเอง,C4,live 2026-09-01 (post 296),,
 30,Build,google search console,th,informational,seo,-,/google-search-console-2026/,makewebeasy #7,3,2,4,2,27k ยาก 88 — เป้า long-tail วิธีใช้/คือ · การันตีเราวัดด้วย GSC = มุมต่าง,C4,live 2026-09-01 (post 300),,
 31,Build,wordpress คือ,th,informational,website,-,/wordpress-คืออะไร-2026/,nerdoptimize #9,3,2,3,4,18k ยาก 26 · ฉบับตัดสินใจ + เว็บเราเองเป็น WP = proof,C4,live 2026-09-01 (post 302),,
+รอข้อมูล,Build,บริการรับทำ ai search,th,transactional,ai-search,รอข้อมูล,/services/ai-search/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,ใช้ในขอบเขตบริการเดิม,C1,proposed,4,22.8
+รอข้อมูล,Build,รับทำ geo,th,transactional,ai-search,รอข้อมูล,/services/ai-search/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,ปรับลิงก์จากบทความราคา,C1,proposed,264,36.0
+รอข้อมูล,Build,รับทำ aeo,th,transactional,ai-search,รอข้อมูล,/services/ai-search/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,ใช้ในกลุ่มคำจ้างเดียวกับ GEO,C1,proposed,152,42.1
+รอข้อมูล,Build,เอเจนซี่ ai search ไทย,th,commercial,ai-search,รอข้อมูล,/services/ai-search/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,เฝ้าดูคำหาทีมไทย,C1,proposed,1,9.0
+รอข้อมูล,Build,รับทำ geo ราคา,th,commercial,ai-search,รอข้อมูล,/จ้างทำ-ai-search-ราคา-2026/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,ติดตามบทความเจ้าของคำราคา,C1,proposed,65,8.1
+รอข้อมูล,Build,ai search optimization bangkok,en,commercial,ai-search,รอข้อมูล,/en/ai-search/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,ติดตามการเปลี่ยน URL เจ้าของ EN,C1,proposed,รอข้อมูล,รอข้อมูล
+รอข้อมูล,Build,รับทำ ai agent,th,transactional,ai-search,รอข้อมูล,/ai-agent-rag-chatbot-thailand-2026/,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,รอข้อมูล,คงบทความเจ้าของและเชื่อมหน้าบริการ,C8,proposed,19,9.5

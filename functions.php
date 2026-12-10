@@ -1085,13 +1085,6 @@ function hashbox_get_seo_metadata() {
                 'title'       => 'รับทำเว็บไซต์ SEO-Ready ติด Google และ AI Search | Hashbox',
                 'description' => 'รับทำเว็บไซต์บริษัท E-commerce และ Landing Page แบบ SEO-Ready — การันตี Lighthouse 95+ Mobile / 100 Desktop, Core Web Vitals เขียว, Schema ครบ ส่งมอบ source code เริ่ม 35,900 บาท',
             ),
-            // Commercial intent only. This page used to lead with "ปรึกษาทำระบบ
-            // AI Solution" — the exact phrase /ai-solution-consulting-guide-2026/
-            // ranks 3rd for and is cited in the AI Overview. With both pages
-            // saying it, Google kept picking the guide and left this one around
-            // position 67 on the same Thai queries. The guide answers "how does
-            // this work"; this page answers "who do I hire", and the title has
-            // to say so. Keep ที่ปรึกษา AI — that is the term buyers search.
             'ai-search' => array(
                 'title'       => 'รับทำ AEO / GEO พร้อมปรับเว็บไซต์เพื่อ AI Search | Hashbox',
                 'description' => $seo_path_overrides['services/ai-search']['description'],
@@ -1100,9 +1093,16 @@ function hashbox_get_seo_metadata() {
                 'title'       => 'เงื่อนไขการันตี "ไม่โต ไม่จ่าย" บริการรับทำ SEO | Hashbox',
                 'description' => 'งานเทคนิคผ่านใน 30 วัน · ครบ 90 วันหลังผ่าน impressions +50% หรือ Top-20 +5 คำ พลาดทั้งสองเกณฑ์ ยกเว้นค่าบริการเดือนถัดไปจนถึงเป้า สูงสุด 3 เดือน',
             ),
+            // Commercial intent only (refresh 2026-12-10). Title and H1 both open
+            // with ที่ปรึกษา AI สำหรับธุรกิจ, the term buyers search. The phrases
+            // /ai-solution-consulting-guide-2026/ owns (ปรึกษาทำระบบ AI Solution,
+            // บริการให้คำปรึกษา AI Solution) stay out of the title and meta, so
+            // the two pages stop competing. No Rank Math row exists for this
+            // page, so this map is the live title. Keep page-ai-consulting.php
+            // $desc (Service schema) in step with the description below.
             'ai-consulting' => array(
-                'title'       => 'ที่ปรึกษา AI สำหรับธุรกิจ · บริการให้คำปรึกษา AI Solution | Hashbox',
-                'description' => 'บริการให้คำปรึกษา AI Solution สำหรับธุรกิจไทย ส่งงานถึง production — LINE Chatbot, RAG, AI Agent, Workflow Automation · คุยฟรี 30 นาที เริ่ม 60,000 บาท',
+                'title'       => 'ที่ปรึกษา AI สำหรับธุรกิจ วางระบบถึง Production | Hashbox',
+                'description' => 'ที่ปรึกษา AI สำหรับธุรกิจไทย ประเมิน ROI และวางระบบใช้จริง: LINE Chatbot, RAG, AI Agent, Workflow Automation · คุยฟรี 30 นาที รายงาน ROI เริ่ม 60,000 บาท',
             ),
             'work' => array(
                 'title'       => 'Case Studies SEO, CRO, AI ที่วัดผลได้ | Hashbox',
@@ -3161,6 +3161,11 @@ function hashbox_rankmath_schema_service() {
     );
 }
 
+/** Date of the last substantive revision tracked in the consulting template. */
+function hashbox_ai_consulting_revision_date() {
+    return '2026-12-10';
+}
+
 function hashbox_rankmath_json_ld( $data, $jsonld = null ) {
     if ( ! is_array( $data ) ) {
         return $data;
@@ -3235,6 +3240,11 @@ function hashbox_rankmath_json_ld( $data, $jsonld = null ) {
             $data[ $key ]['description'] = $description;
             $data[ $key ]['isPartOf']    = array( '@id' => $home . '#website' );
             $data[ $key ]['publisher']   = array( '@id' => $home . '#organization' );
+
+            if ( ( $entity['@id'] ?? '' ) === home_url( '/services/ai-consulting/#webpage' )
+                && $current_url === home_url( '/services/ai-consulting/' ) ) {
+                $data[ $key ]['dateModified'] = hashbox_ai_consulting_revision_date();
+            }
 
             if ( is_page( 'ai-search' ) && hashbox_schema_entity_has_type( $entity, 'WebPage' )
                 && ( $entity['@id'] ?? '' ) === home_url( '/services/ai-search/#webpage' ) ) {

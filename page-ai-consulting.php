@@ -2,24 +2,27 @@
 /**
  * Template Name: Service: AI Expert Consulting
  *
- * The H1 targets hiring intent, not the informational phrase "ปรึกษาทำระบบ AI
- * Solution" — that belongs to /ai-solution-consulting-guide-2026/, which ranks
- * 3rd for it and is cited in Google's AI Overview. While this page repeated the
- * phrase the two competed, Google picked the guide, and this page sat around
- * position 67 on the same Thai queries. The <title> is kept in step in the
+ * The title and H1 target hiring intent and start with "ที่ปรึกษา AI สำหรับธุรกิจ".
+ * The informational phrases "ปรึกษาทำระบบ AI Solution" and "บริการให้คำปรึกษา AI
+ * Solution" belong to /ai-solution-consulting-guide-2026/ (keyword map §6.2), so
+ * this page keeps "ให้คำปรึกษา AI" once in the answer box and links to the guide
+ * instead of repeating them. The <title> is kept in step in the
  * $page_meta['ai-consulting'] entry inside hashbox_get_seo_metadata(); change
  * both together or the page contradicts itself.
+ * Section order (2026-12-10): answer, then the examples and the Paolo Auto Car
+ * case, then the problem, so the evidence sits next to the answer.
  *
  * @package Hashbox_Studio_V2
  */
 
 get_header();
 $page_url = get_permalink();
-// Feeds the Service schema description below. Same edit as the <title>: the
-// commercial lead ("บริการให้คำปรึกษา AI Solution", a query this page should
-// win) stays, the guide's head phrase goes — otherwise the machine-readable
-// description contradicts the title we just rewrote.
-$desc = 'บริการให้คำปรึกษา AI Solution สำหรับธุรกิจไทย ส่งงานถึง production — LINE Chatbot, RAG, AI Agent, Workflow Automation · คุยฟรี 30 นาที เริ่ม 60,000 บาท';
+$updated_date = hashbox_ai_consulting_revision_date();
+$service_name = 'ที่ปรึกษา AI สำหรับธุรกิจ';
+// Feeds the Service schema description below. Keep it identical to the meta
+// description in the $page_meta['ai-consulting'] entry in functions.php, or the
+// machine-readable description contradicts the title and snippet.
+$desc = 'ที่ปรึกษา AI สำหรับธุรกิจไทย ประเมิน ROI และวางระบบใช้จริง: LINE Chatbot, RAG, AI Agent, Workflow Automation · คุยฟรี 30 นาที รายงาน ROI เริ่ม 60,000 บาท';
 
 $author_name      = hashbox_founder_name();
 $author_role      = hashbox_founder_job_title();
@@ -27,8 +30,12 @@ $author_linkedin  = hashbox_founder_linkedin();
 $author_bio       = '17 ปีประสบการณ์ Software Engineering และการเชื่อมระบบธุรกิจ · ดูแลตั้งแต่การเลือก use case, architecture และ integration ไปจนถึง production monitoring';
 
 $faqs = array(
+    array( 'q' => 'เริ่มใช้ AI ในธุรกิจอย่างไร ประเมินจากกระบวนการเดียวก่อนได้ไหม?', 'a' => 'ธุรกิจเริ่มใช้ AI ได้จากงานซ้ำหนึ่งกระบวนการที่วัดเวลาได้ เช่น ตอบคำถามลูกค้าหรือสรุปเอกสาร เริ่มด้วย AI Opportunity Screening ฟรี 30 นาทีเพื่อดูโจทย์และความพร้อมของข้อมูล หากต้องการประเมินความคุ้มค่าเชิงลึก ROI Assessment Report เริ่ม 60,000 บาท โดยเทียบเวลาที่คาดว่าจะประหยัดได้กับค่าพัฒนาและค่า API แล้วใช้ผลประเมินตัดสินใจว่าควรทำระบบทดลอง (PoC) หรือไม่ และใช้ผลทดสอบประกอบการตัดสินใจก่อนพัฒนาเพื่อใช้งานจริง' ),
+    array( 'q' => 'ต้องเตรียมข้อมูลอะไรก่อนคุยกับที่ปรึกษา AI?', 'a' => 'ก่อนคุยกับที่ปรึกษา AI ควรเตรียมข้อมูล 4 อย่าง (1) งานที่อยากให้ AI ช่วยและคนที่รับผิดชอบ (2) ตัวอย่างข้อมูลที่งานนั้นใช้ เช่น เอกสารหรือแชตที่ลบข้อมูลส่วนบุคคลแล้ว (3) ระบบเดิมที่เกี่ยวข้อง เช่น LINE OA ระบบจัดการลูกค้า หรือระบบบัญชี (4) คนที่จะตรวจผลจาก AI หากข้อมูลยังไม่พร้อม เล่าได้ว่ามีข้อมูลอะไรและเก็บไว้ที่ไหน' ),
     array( 'q' => 'บริการที่ปรึกษา AI ราคาเริ่มต้นเท่าไหร่?', 'a' => 'คุย AI Opportunity Screening เบื้องต้น 30 นาทีฟรี · ROI Assessment Report แบบลงรายละเอียดเริ่ม 60,000 บาท · PoC (Proof of Concept) เริ่ม 200,000 บาท · Production Build เริ่ม 500,000 บาท · ที่ปรึกษารายเดือน 30,000-150,000 บาท/เดือน' ),
     array( 'q' => 'ใช้เวลานานเท่าไหร่ตั้งแต่เริ่มถึง production?', 'a' => 'Simple chatbot (LINE OA + LLM): 2-3 สัปดาห์ · RAG Knowledge Base: 4-6 สัปดาห์ · Sales GPT + CRM integration: 6-10 สัปดาห์ · Custom AI agent + workflow: 8-16 สัปดาห์ ขึ้นกับ data + integration scope' ),
+    array( 'q' => 'LINE Chatbot กับ AI Agent ต่างกันอย่างไร ควรเลือกอะไร?', 'a' => 'LINE Chatbot ตอบคำถามในแชต เช่น ดึงข้อมูลจากฐานความรู้มาตอบ (RAG) ส่วน AI Agent เหมาะกับงานหลายขั้นที่ต้องใช้เครื่องมือหรือเชื่อมระบบเดิม เช่น คัดกรองลูกค้าที่สนใจหรือตรวจข้อมูลแล้วแจ้งเตือน ถ้าโจทย์หลักคือคำถามซ้ำ เริ่มจาก LINE Chatbot ได้ ถ้าต้องทำงานต่อในหลายขั้น ให้พิจารณา AI Agent และกำหนดจุดที่คนตรวจ' ),
+    array( 'q' => 'AI ตอบผิดได้ไหม คนควรตรวจคำตอบตรงจุดไหน?', 'a' => 'AI ตอบผิดได้ ควรให้คนตรวจข้อมูลก่อนเข้าระบบบัญชีหรือสต็อก และตรวจร่างคำตอบเรื่องราคา เงื่อนไข หรือสัญญาก่อนส่งให้ลูกค้า งานคำนวณที่มีกฎตายตัวควรใช้สูตรที่ตรวจย้อนกลับได้ ตัวอย่างคือ Paolo Auto Car ซึ่งออกแบบให้คนตรวจรายการจากรูปบิลและร่างคำตอบใน LINE ของ Phase 2 ตามหน้าเคส ณ 11 ต.ค. 2026 เฟสนี้ยังอยู่ระหว่างส่งมอบและยังไม่เปิดใช้กับข้อมูลจริง' ),
     array( 'q' => 'Hashbox ใช้ AI model อะไรบ้าง?', 'a' => 'เลือกตามโจทย์ · OpenAI (GPT-5, GPT-4o) สำหรับ general-purpose · Anthropic Claude (Opus 4.7, Sonnet 4.6, Haiku 4.5) สำหรับ reasoning + long context · Google Gemini สำหรับ multimodal · open-source (Llama, Mistral) สำหรับ self-host/PDPA-sensitive · OpenAI Embedding หรือ Cohere สำหรับ RAG' ),
     array( 'q' => 'ที่ปรึกษา AI ไทย ต่างจาก agency ทั่วไปอย่างไร?', 'a' => 'Agency ทั่วไปขายชั่วโมง consulting หรือ training course · Hashbox ส่งมอบ AI system ที่ run production ได้จริง พร้อม monitoring, cost guardrails, fallback logic, และ source code · ลูกค้าเป็นเจ้าของ 100% · ไม่ผูก vendor' ),
     array( 'q' => 'รับทำ LINE Chatbot AI ไหม?', 'a' => 'รับ · เป็นบริการที่นิยมที่สุด ครอบคลุม LINE OA integration + LLM + custom knowledge base + handoff ไป human agent + analytics dashboard ดูบทความ LINE Chatbot AI Guide สำหรับรายละเอียด' ),
@@ -38,7 +45,7 @@ $faqs = array(
     array( 'q' => 'PDPA + Data Privacy ดูแลอย่างไร?', 'a' => 'เลือก AI provider ตาม data sensitivity · public LLM (OpenAI, Anthropic) สำหรับ non-sensitive · Azure OpenAI หรือ AWS Bedrock สำหรับ enterprise privacy · self-host (Llama, Mistral) สำหรับ data ห้ามออกจาก premise · มี data masking + audit log ทุกโปรเจกต์' ),
     array( 'q' => 'มี ongoing maintenance + monitoring ไหม?', 'a' => 'มี Care Plan รายเดือนเริ่ม 30,000 บาท ครอบคลุม API cost monitoring, performance tracking, prompt engineering updates, hallucination guard, security patches, monthly performance review' ),
     array( 'q' => 'รับ integration กับระบบเดิมไหม? (CRM, ERP, LINE)', 'a' => 'รับ integration กับ Salesforce, HubSpot, Zoho, Pipedrive, SAP, LINE OA, Microsoft Teams, Slack, Notion, Airtable, Google Workspace, Make/n8n, Zapier เว็บ legacy ใช้ REST API หรือ webhook' ),
-    array( 'q' => 'ทำในไทย vs จ้าง offshore (อินเดีย, ฟิลิปปินส์) ต่างกันยังไง?', 'a' => 'Offshore ราคาถูกกว่า 40-60% แต่เจอ problem ใหญ่: ไม่เข้าใจ business context ไทย, ไม่รู้ LINE ecosystem, sync time zone ยาก, PDPA compliance ไม่ชัด · Hashbox in-house ไทยทำให้ deploy เร็วและ relevant กับ Thai market' ),
+    array( 'q' => 'ทำในไทย vs จ้าง offshore (อินเดีย, ฟิลิปปินส์) ต่างกันยังไง?', 'a' => 'ควรเทียบค่าใช้จ่ายรวม เวลาที่คุยงานร่วมกันได้ ประสบการณ์กับ LINE และวิธีดูแลข้อมูลส่วนบุคคล (PDPA) ของแต่ละทางเลือก · Hashbox เป็นทีมในไทย คุยงานในเวลาเดียวกับลูกค้าได้ และออกแบบให้เข้ากับตลาดไทย' ),
     array( 'q' => 'รับทำ AI Prototype หรือ AI Tool เล็กๆ ก่อนลงทุนเต็มได้ไหม?', 'a' => 'ได้ — PoC + Validation เริ่ม 200,000 บาท สำหรับ 1 use case end-to-end หรือถ้าโจทย์เล็กกว่านั้น เช่น internal tool ที่ใช้ LLM ตัวเดียว ทำเป็นโปรเจกต์สั้น 2–3 สัปดาห์ได้ อ่านแนวทางและราคาใน บทความรับทำ AI Tool / Prototype' ),
     array( 'q' => 'ค้นหาที่ปรึกษา AI ได้ที่ไหน?', 'a' => 'เริ่มจาก 3 แหล่ง: (1) directory ที่เปิดรีวิวและราคา เช่น Clutch, GoodFirms (2) รายชื่อสมาชิกสมาคมผู้ประกอบการปัญญาประดิษฐ์ประเทศไทย (AIEAT) (3) บทความเปรียบเทียบที่ตรวจเกณฑ์เองได้ เช่น บริษัทที่ปรึกษา AI ในไทย 2026 ของเรา — ก่อนคุยกับใคร ขอดู 3 อย่าง: ราคาเริ่มต้น เคสที่มีตัวเลข และใครเป็นเจ้าของ source code Hashbox เปิดทั้งสามไว้บนหน้านี้' ),
     array( 'q' => 'ปรึกษา AI Transformation ระดับองค์กรได้ไหม?', 'a' => 'ได้ — tier AI Workforce Enterprise เริ่ม 1,200,000 บาท ครอบคลุม multi-agent + multi-integration 12–20 สัปดาห์ แต่ทุกโปรเจกต์เริ่มจาก ROI Assessment ก่อนเสมอ เพื่อให้เห็นว่า use case ไหนควรทำก่อนและคุ้มจริง อ่านกรอบคิดใน บทความ AI Transformation คืออะไร' ),
@@ -104,11 +111,11 @@ $pricing = array(
                     <li><span class="hb-breadcrumb__sep">/</span></li>
                     <li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Services</a></li>
                     <li><span class="hb-breadcrumb__sep">/</span></li>
-                    <li aria-current="page">AI Consulting Bangkok</li>
+                    <li aria-current="page"><?php echo esc_html( $service_name ); ?></li>
                 </ol>
             </nav>
-            <span class="hb-eyebrow">Service 03 / 03 · Updated <?php echo esc_html( date_i18n( 'F Y' ) ); ?></span>
-            <h1 class="hb-hero__title">ที่ปรึกษา AI สำหรับธุรกิจ<br><span>บริการให้คำปรึกษา AI Solution</span><br>วางระบบถึง Production</h1>
+            <span class="hb-eyebrow">Service 03 / 03 · อัปเดต <time datetime="<?php echo esc_attr( $updated_date ); ?>"><?php echo esc_html( ( new DateTimeImmutable( $updated_date ) )->format( 'd/m/Y' ) ); ?></time></span>
+            <h1 class="hb-hero__title">ที่ปรึกษา AI สำหรับธุรกิจ<br><span>ประเมิน ROI ก่อนลงมือ</span><br>วางระบบถึง Production</h1>
             <p class="hb-hero__sub">พัฒนา AI Automation และ AI Agent สำหรับงานเอกสาร งานขาย บริการลูกค้า และคอนเทนต์ เชื่อมกับข้อมูลและระบบเดิมของธุรกิจ พร้อมจุดตรวจโดยคนและเกณฑ์วัดผล · คุยประเมินเบื้องต้นฟรี 30 นาที</p>
             <div class="hb-hero__actions">
                 <a href="<?php echo esc_url( home_url( '/ai-workflow-audit/#audit-form' ) ); ?>" class="hb-btn hb-btn--gradient hb-btn--lg">นัดคุย AI ฟรี 30 นาที</a>
@@ -131,13 +138,31 @@ $pricing = array(
         <div class="hb-answer-box" style="padding:var(--hb-space-6);border-left:4px solid var(--hb-accent-blue,#2563EB);background:var(--hb-bg-elevated,#18181B);border-radius:var(--hb-radius-md,8px);">
             <span class="hb-eyebrow" style="color:var(--hb-accent-blue-soft,#818CF8);">คำตอบสั้น</span>
             <p class="hb-lead" style="margin-top:var(--hb-space-3);font-weight:500;">
-                <strong>บริการให้คำปรึกษา AI Solution ของ Hashbox คือบริการที่ปรึกษา AI สำหรับธุรกิจไทยที่รับตั้งแต่ประเมินโจทย์ คำนวณ ROI ไปจนถึงวางระบบใช้จริงใน production</strong> ครอบคลุม LINE Chatbot, RAG Knowledge Base, AI Workforce Agent และ Workflow Automation · เริ่มด้วย AI Opportunity Screening ฟรี 30 นาที ส่วน ROI Assessment Report แบบลงรายละเอียดเริ่ม 60,000 บาท · เลือก model ตามโจทย์และความไวของข้อมูล · ส่งมอบ source code ตามขอบเขตที่ตกลง
+                <strong>ที่ปรึกษา AI สำหรับธุรกิจของ Hashbox Studio คือบริการให้คำปรึกษา AI สำหรับธุรกิจไทย ตั้งแต่ประเมินโจทย์และความคุ้มค่า (ROI) ก่อนพัฒนา ไปจนถึงเชื่อมระบบเดิมและวางระบบ AI ให้ใช้งานจริงตามขอบเขตที่ตกลง</strong> ตัวอย่างงาน ได้แก่ LINE Chatbot, RAG Knowledge Base, Sales GPT, AI Workforce Agent และ Workflow Automation
+            </p>
+            <p class="hb-body" style="margin-top:var(--hb-space-3);">
+                เริ่มด้วย AI Opportunity Screening ฟรี 30 นาที ส่วน ROI Assessment Report แบบลงรายละเอียดเริ่ม 60,000 บาท ทีมเลือกโมเดลตามโจทย์และความไวของข้อมูล พร้อมส่งมอบซอร์สโค้ดตามขอบเขตที่ตกลง
             </p>
         </div>
     </div>
 </section>
 
-<section class="hb-section">
+<section class="hb-section" id="solution-examples">
+    <div class="hb-container hb-container--md">
+        <h2 class="hb-h2">ควรเริ่มประเมิน AI ที่งานไหนก่อน: ตัวอย่างเอกสาร งานขาย และคอนเทนต์</h2>
+        <p class="hb-lead">เริ่มจากปัญหาที่ทีมเจอซ้ำ เลือกหนึ่งกระบวนการมาทดลอง แล้วใช้ผลทดสอบกำหนดขอบเขต จุดเชื่อมระบบ และจุดที่คนตรวจ ก่อนลงทุนพัฒนาต่อ</p>
+        <?php get_template_part( 'template-parts/ai-solution-use-cases' ); ?>
+        <div class="hb-card hb-card--elevated" id="case-paolo-auto-car" style="margin-top:var(--hb-space-6);margin-bottom:var(--hb-space-6);">
+            <h3 class="hb-card__title">Paolo Auto Car วางระบบสต็อกและ LINE อย่างไร</h3>
+            <p class="hb-card__body">Phase 1 ของ Paolo Auto Car เริ่มใช้งานจริงเมื่อ 22 ก.ย. 2026 ระบบอ่านข้อมูลสต็อกจาก Smile Account ทุก 15 นาทีโดยไม่เขียนกลับ คำนวณจุดสั่งซื้ออะไหล่ 22,940 รายการด้วยสูตรที่ตรวจย้อนกลับได้ (ไม่ใช้ AI) และตั้งรอบส่งสรุปเข้ากลุ่ม LINE ของร้านเวลา 09:00 ทุกวัน</p>
+            <p class="hb-card__body">Phase 2 ของ Paolo Auto Car ตามหน้าเคส ณ 11 ต.ค. 2026 ยังอยู่ระหว่างส่งมอบและยังไม่เปิดใช้กับข้อมูลจริง ส่วนที่ออกแบบไว้ใช้ AI อ่านรูปบิลและร่างคำตอบลูกค้าใน LINE โดยให้พนักงานตรวจรายการก่อนนำเข้าและตรวจร่างก่อนส่งคำตอบ</p>
+            <p class="hb-card__body"><a href="<?php echo esc_url( home_url( '/work/paolo-auto-car/' ) ); ?>">อ่านเคส Paolo Auto Car ฉบับเต็ม</a></p>
+        </div>
+        <a class="hb-btn hb-btn--gradient" href="<?php echo esc_url( home_url( '/ai-workflow-audit/#audit-form' ) ); ?>">นัดประเมินระบบ AI สำหรับธุรกิจ</a>
+    </div>
+</section>
+
+<section class="hb-section hb-section--surface">
     <div class="hb-container hb-container--md">
         <span class="hb-eyebrow">ปัญหา</span>
         <h2 class="hb-h2" style="margin-top:var(--hb-space-3);">ทำไมหลายโปรเจกต์ AI ไปไม่ถึง Production</h2>
@@ -156,7 +181,7 @@ $pricing = array(
             <div class="hb-bento__cell">
                 <span class="hb-eyebrow" style="color:var(--hb-accent-amber,#F59E0B);">Cost Runaway</span>
                 <h3 class="hb-card__title">API cost บานออกไม่มี guardrail</h3>
-                <p class="hb-card__body">ไม่มี rate limit, cache, model fallback ทำให้ bill เดือนแรก ฿20,000 → เดือน 6 ฿200,000</p>
+                <p class="hb-card__body">ถ้าไม่มี rate limit, cache หรือ model fallback เมื่อปริมาณใช้งานเพิ่ม ค่า API อาจเกินงบ ควรกำหนดเพดานและตั้งแจ้งเตือน</p>
             </div>
             <div class="hb-bento__cell">
                 <span class="hb-eyebrow" style="color:var(--hb-accent-amber,#F59E0B);">Hallucination</span>
@@ -167,7 +192,7 @@ $pricing = array(
     </div>
 </section>
 
-<section class="hb-section hb-section--surface">
+<section class="hb-section">
     <div class="hb-container">
         <div class="hb-section__head">
             <span class="hb-eyebrow">Services</span>
@@ -186,7 +211,7 @@ $pricing = array(
     </div>
 </section>
 
-<section class="hb-section">
+<section class="hb-section hb-section--surface">
     <div class="hb-container hb-container--md">
         <span class="hb-eyebrow">Deliverables</span>
         <h2 class="hb-h2" style="margin-top:var(--hb-space-3);">สิ่งที่คุณได้รับใน AI Consulting Package</h2>
@@ -202,7 +227,7 @@ $pricing = array(
     </div>
 </section>
 
-<section class="hb-section hb-section--surface">
+<section class="hb-section">
     <div class="hb-container hb-container--md">
         <span class="hb-eyebrow">Process</span>
         <h2 class="hb-h2" style="margin-top:var(--hb-space-3);">Process 6 Phase: Assessment → Production</h2>
@@ -224,22 +249,13 @@ $pricing = array(
     </div>
 </section>
 
-<section class="hb-section" id="solution-examples">
-    <div class="hb-container hb-container--md">
-        <h2 class="hb-h2">AI Solution สำหรับเอกสาร งานขาย และทีมคอนเทนต์</h2>
-        <p class="hb-lead">เริ่มจากปัญหาที่ทีมเจอซ้ำ เลือกหนึ่งกระบวนการมาทดลอง แล้วใช้ผลทดสอบกำหนดขอบเขตการพัฒนาต่อ</p>
-        <?php get_template_part( 'template-parts/ai-solution-use-cases' ); ?>
-        <a class="hb-btn hb-btn--gradient" href="<?php echo esc_url( home_url( '/ai-workflow-audit/#audit-form' ) ); ?>">นัดประเมินระบบ AI สำหรับธุรกิจ</a>
-    </div>
-</section>
-
 <section class="hb-section hb-section--surface">
     <div class="hb-container hb-container--md">
         <span class="hb-eyebrow">Comparison</span>
         <h2 class="hb-h2" style="margin-top:var(--hb-space-3);">Hashbox AI Consulting vs ทางเลือกอื่น</h2>
         <p class="hb-lead" style="margin-top:var(--hb-space-4);">เทียบ deliverable + ผลลัพธ์ vs ทางเลือกที่บริษัทไทยพิจารณาบ่อย · ถ้าต้องการเทียบรายบริษัท ดู <a href="<?php echo esc_url( home_url( '/บริษัทที่ปรึกษา-ai-ไทย-2026/' ) ); ?>">บริษัทที่ปรึกษา AI ในไทย 9 เจ้า เทียบด้วย 7 เกณฑ์ที่ตรวจเองได้</a></p>
         <div style="margin-top:var(--hb-space-6);overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;font-size:var(--hb-text-sm);min-width:680px;">
+            <table class="hb-ai-consulting-comparison" style="width:100%;border-collapse:collapse;font-size:var(--hb-text-sm);min-width:680px;">
                 <thead>
                     <tr style="border-bottom:2px solid var(--hb-border,#27272A);">
                         <th style="text-align:left;padding:var(--hb-space-3);">รายการ</th>
@@ -309,17 +325,18 @@ $pricing = array(
     <div class="hb-container">
         <div class="hb-section__head">
             <span class="hb-eyebrow">Best fit</span>
-            <h2 class="hb-h2">บริการให้คำปรึกษา AI Solution เหมาะกับใคร — ตั้งแต่ AI tool ชิ้นแรกถึง AI Transformation</h2>
+            <h2 class="hb-h2">ที่ปรึกษา AI เหมาะกับธุรกิจแบบไหน — ตั้งแต่ AI tool ชิ้นแรกถึง AI Transformation</h2>
+            <p class="hb-section__sub">บริการที่ปรึกษา AI เหมาะกับธุรกิจที่มีงานซ้ำและอยากประเมินก่อนลงทุน เช่น งานตอบคำถามลูกค้าหรืองานคัดกรองลูกค้าที่สนใจ</p>
         </div>
         <div class="hb-bento">
             <a class="hb-card hb-bento__cell hb-bento__cell--c2" href="<?php echo esc_url( home_url( '/line-chatbot-ai-guide-2026/' ) ); ?>" style="text-decoration:none;">
                 <span class="hb-eyebrow">E-commerce / Service</span>
                 <h3 class="hb-card__title">ทีม customer support overload กับคำถามซ้ำ ๆ</h3>
-                <p class="hb-card__body">ดู LINE Chatbot AI Guide — automate 70% ของคำถามได้ ไม่ลดคุณภาพการบริการ</p>
+                <p class="hb-card__body">ดูแนวทางให้ LINE Chatbot ตอบคำถามที่ถามบ่อยและส่งต่อเรื่องที่ต้องให้ทีมดูแล</p>
             </a>
             <a class="hb-card hb-bento__cell hb-bento__cell--c2" href="<?php echo esc_url( home_url( '/ai-workforce-sme-thailand-2026/' ) ); ?>" style="text-decoration:none;">
                 <span class="hb-eyebrow">B2B Sales</span>
-                <h3 class="hb-card__title">Sales team เสียเวลา 50% กับ admin + lead qualification</h3>
+                <h3 class="hb-card__title">ทีมขายต้องจัดการงานเอกสารและคัดกรองลูกค้าที่สนใจ</h3>
                 <p class="hb-card__body">ดู AI Workforce Guide — automate research, qualification, follow-up</p>
             </a>
             <a class="hb-card hb-bento__cell hb-bento__cell--c2" href="<?php echo esc_url( home_url( '/services/website-development/' ) ); ?>" style="text-decoration:none;">
@@ -364,7 +381,7 @@ $pricing = array(
         <span class="hb-eyebrow">Author / Team</span>
         <h2 class="hb-h2" style="margin-top:var(--hb-space-3);">ทีมที่รับผิดชอบโปรเจกต์</h2>
         <div style="margin-top:var(--hb-space-6);display:flex;gap:var(--hb-space-5);padding:var(--hb-space-5);background:var(--hb-bg-elevated,#18181B);border-radius:var(--hb-radius-md,8px);flex-wrap:wrap;">
-            <div style="flex-shrink:0;width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--hb-accent-cyan,#06B6D4),var(--hb-accent-blue,#2563EB));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:700;">T</div>
+            <div class="hb-ai-consulting-author-initial" style="flex-shrink:0;width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--hb-accent-cyan,#06B6D4),var(--hb-accent-blue,#2563EB));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">T</div>
             <div style="flex:1;min-width:240px;">
                 <h3 class="hb-card__title" style="margin:0;"><?php echo esc_html( $author_name ); ?></h3>
                 <p style="margin-top:var(--hb-space-2);font-size:var(--hb-text-sm);color:var(--hb-text-muted,#a1a1aa);"><?php echo esc_html( $author_role ); ?></p>
@@ -379,7 +396,8 @@ $pricing = array(
     <div class="hb-container hb-container--md">
         <div class="hb-section__head">
             <span class="hb-eyebrow">FAQ</span>
-            <h2 class="hb-h2">คำถามที่พบบ่อย</h2>
+            <h2 class="hb-h2">คำถามที่พบบ่อยเกี่ยวกับบริการที่ปรึกษา AI</h2>
+            <p class="hb-section__sub">ธุรกิจเริ่มคุยกับที่ปรึกษา AI ได้จากงานเดียวที่อยากปรับ พร้อมข้อมูลตัวอย่างและระบบที่ใช้อยู่</p>
         </div>
         <div class="hb-accordion">
             <?php foreach ( $faqs as $i => $f ) : ?>
@@ -436,16 +454,13 @@ foreach ( $pricing as $p ) {
     $offer_catalog[] = array(
         '@type' => 'Offer',
         'name'  => $p['tier'],
-        'price' => (string) $p['price'],
-        'priceCurrency' => 'THB',
         'priceSpecification' => array(
             '@type' => 'PriceSpecification',
-            'price' => (string) $p['price'],
+            'minPrice' => $p['price'],
             'priceCurrency' => 'THB',
             'valueAddedTaxIncluded' => false,
         ),
         'description' => $p['fit'] . ' · ' . $p['scope'] . ' · ' . $p['time'],
-        'availability' => 'https://schema.org/InStock',
         'areaServed' => 'TH',
     );
 }
@@ -454,7 +469,7 @@ hashbox_jsonld( array(
     '@context' => 'https://schema.org',
     '@type' => 'Service',
     '@id' => $page_url . '#service',
-    'name' => 'ที่ปรึกษา AI สำหรับธุรกิจ (AI Consulting)',
+    'name' => $service_name,
     'description' => $desc,
     'url' => $page_url,
     'provider' => array( '@id' => home_url( '/#organization' ) ),
@@ -500,7 +515,7 @@ hashbox_jsonld( array(
     'itemListElement' => array(
         array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => home_url( '/' ) ),
         array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => home_url( '/services/' ) ),
-        array( '@type' => 'ListItem', 'position' => 3, 'name' => 'ที่ปรึกษา AI สำหรับธุรกิจ', 'item' => $page_url ),
+        array( '@type' => 'ListItem', 'position' => 3, 'name' => $service_name, 'item' => $page_url ),
     ),
 ) );
 
@@ -516,9 +531,10 @@ hashbox_jsonld( array(
     '@context' => 'https://schema.org',
     '@type' => 'FAQPage',
     '@id' => $page_url . '#faq',
+    'dateModified' => $updated_date,
     'speakable' => array(
         '@type' => 'SpeakableSpecification',
-        'cssSelector' => array( '.hb-accordion__trigger', '.hb-accordion__content', '.hb-answer-box', '.hb-hero__sub' ),
+        'cssSelector' => array( '#answer p.hb-lead' ),
     ),
     'mainEntity' => $faq_entities,
 ) );
@@ -530,7 +546,6 @@ foreach ( $process as $i => $p ) {
         'position' => $i + 1,
         'name' => $p['name'],
         'text' => $p['detail'],
-        'timeRequired' => $p['time'],
     );
 }
 hashbox_jsonld( array(
@@ -539,7 +554,6 @@ hashbox_jsonld( array(
     '@id' => $page_url . '#process',
     'name' => 'How to Engage AI Consulting',
     'description' => 'ขั้นตอน AI Consulting 6 phase ตั้งแต่ ROI Assessment ถึง Production Launch',
-    'totalTime' => 'P10W',
     'step' => $howto_steps,
 ) );
 
