@@ -2143,3 +2143,18 @@ img {
         padding: 20px 0;
     }
 }
+
+/* AI Consulting comparison and author card */
+@media (max-width: 767px) {
+    .hb-ai-consulting-comparison th:first-child,
+    .hb-ai-consulting-comparison td:first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background-color: var(--hb-surface-1);
+    }
+}
+
+.hb-ai-consulting-author-initial {
+    font-size: var(--hb-text-4xl);
+}

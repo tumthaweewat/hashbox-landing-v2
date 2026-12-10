@@ -15,7 +15,6 @@ function get_template_directory() { return dirname( __DIR__ ); }
 function get_template_directory_uri() { return '/theme'; }
 function get_template_part( $name ) { require get_template_directory() . '/' . $name . '.php'; }
 function get_permalink() { return home_url( '/services/ai-consulting/' ); }
-function date_i18n( $format ) { return 'October 2026'; }
 function selected( $value, $selected ) { if ( $value === $selected ) { echo 'selected'; } }
 function hashbox_jsonld( $value ) { $GLOBALS['schemas'][] = $value; }
 function wp_nonce_field( $action, $name, $referer = true ) { echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="offline-only">'; }
@@ -40,6 +39,8 @@ $source = file_get_contents( get_template_directory() . '/functions.php' );
 $start = strpos( $source, 'function hashbox_audit_landing_pages()' );
 $end = strpos( $source, 'function hashbox_get_audit_landing_for_path(', $start );
 eval( substr( $source, $start, $end - $start ) );
+expect( 1 === preg_match( '/^function hashbox_ai_consulting_revision_date\(\) \{.*?^\}/ms', $source, $date_helper ), 'Consulting revision date helper exists.' );
+eval( $date_helper[0] );
 
 expect( array() === hashbox_ai_solution_intake_details( array() ), 'Optional fields must stay optional.' );
 expect( array() === hashbox_ai_solution_intake_details( array( 'workflow_type' => 'unknown', 'current_systems' => array( 'invalid' ), 'work_volume' => array() ) ), 'Reject unknown enum and array input safely.' );
@@ -51,6 +52,7 @@ expect( false !== strpos( $source, '$ai_intake_details = $is_ai_form ? hashbox_a
 
 foreach ( array( 'service' => 'page-ai-consulting.php', 'audit' => 'page-audit-landing.php' ) as $target => $file ) {
     $GLOBALS['render_target'] = $target;
+    $GLOBALS['schemas'] = array();
     ob_start(); require get_template_directory() . '/' . $file; $html = ob_get_clean();
     $dom = new DOMDocument();
     @$dom->loadHTML( '<?xml encoding="utf-8" ?>' . $html );
@@ -68,6 +70,28 @@ foreach ( array( 'service' => 'page-ai-consulting.php', 'audit' => 'page-audit-l
         expect( 1 === $links->length && false !== strpos( rawurldecode( $links->item( 0 )->getAttribute( 'href' ) ), $path ), "Example $i links to $path." );
         expect( false !== strpos( $article->textContent, $label ), "Example $i is labelled \"$label\"." );
         $i++;
+    }
+    if ( 'service' === $target ) {
+        $schemas = array_column( $GLOBALS['schemas'], null, '@type' );
+        $faq = $schemas['FAQPage'];
+        $date = $xpath->query( '//time' )->item( 0 );
+        expect( $faq['dateModified'] === $date->getAttribute( 'datetime' ), 'Visible update date matches the FAQPage date.' );
+        expect( ( new DateTimeImmutable( $faq['dateModified'] ) )->format( 'd/m/Y' ) === $date->textContent, 'Printed date matches the ISO date.' );
+        expect( array( '#answer p.hb-lead' ) === $faq['speakable']['cssSelector'] && 1 === $xpath->query( '//*[@id="answer"]//p[@class="hb-lead"]' )->length, 'Speakable points at the visible short answer only.' );
+
+        $questions = $xpath->query( '//details[contains(@class,"hb-accordion__item")]' );
+        expect( 19 === $questions->length && 19 === count( $faq['mainEntity'] ), 'All consulting FAQs are visible and marked up.' );
+        foreach ( $questions as $i => $question ) {
+            expect( $question->getElementsByTagName( 'summary' )->item( 0 )->textContent === $faq['mainEntity'][ $i ]['name'], "FAQ #$i question matches the schema." );
+            expect( $question->getElementsByTagName( 'p' )->item( 0 )->textContent === $faq['mainEntity'][ $i ]['acceptedAnswer']['text'], "FAQ #$i answer matches the schema." );
+        }
+
+        $breadcrumb = $schemas['BreadcrumbList']['itemListElement'][2];
+        expect( $breadcrumb['name'] === $xpath->query( '//nav//li[@aria-current="page"]' )->item( 0 )->textContent, 'Visible breadcrumb label matches schema.' );
+        expect( get_permalink() === $breadcrumb['item'], 'Breadcrumb points to the service page.' );
+        foreach ( $schemas['Service']['offers'] as $offer ) {
+            expect( isset( $offer['priceSpecification']['minPrice'] ) && ! isset( $offer['price'] ) && ! isset( $offer['availability'] ), 'Service schema states starting prices without stock claims.' );
+        }
     }
     if ( 'audit' === $target ) {
         foreach ( array( 'workflow_type', 'current_systems', 'work_volume' ) as $name ) {
