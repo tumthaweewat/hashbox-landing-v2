@@ -674,6 +674,26 @@
     margin: 2rem 0;
 }
 
+@media (max-width: 767px) {
+    .hb-prose .hb-table--sticky-first {
+        overflow-x: auto;
+    }
+
+    .hb-prose .hb-table--sticky-first table {
+        min-width: 40rem;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .hb-prose .hb-table--sticky-first th:first-child,
+    .hb-prose .hb-table--sticky-first td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--hb-surface-1, #18181b);
+    }
+}
+
 .hb-prose figcaption {
     text-align: center;
     font-size: 0.875rem;

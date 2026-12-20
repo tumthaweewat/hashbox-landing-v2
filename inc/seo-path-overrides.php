@@ -35,7 +35,7 @@ function hashbox_seo_path_overrides() {
             'title' => 'AI Search Optimization & GEO Agency in Bangkok | Hashbox',
         ),
         'services/ai-search' => array(
-            'description' => 'Hashbox รับทำ AI Search (GEO/AEO) เพื่อเพิ่มโอกาสให้ AI อ้างอิงเว็บไซต์ วัดผลแยกรายแพลตฟอร์ม งาน GEO รวมใน SEO รายเดือน เริ่ม 29,900 บาท/เดือน ก่อน VAT 7%',
+            'description' => 'Hashbox รับทำ AI Search (GEO/AEO) ตรวจเว็บ ลงมือแก้ วัดผลแยกรายแพลตฟอร์ม ไม่รับประกันอันดับ งาน GEO รวมใน SEO รายเดือน เริ่ม 29,900 บาท/เดือน ก่อน VAT 7%',
         ),
         'en' => array(
             'title'       => 'Hashbox Studio Services | English Directory',

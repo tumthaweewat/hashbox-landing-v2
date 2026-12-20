@@ -16,6 +16,23 @@
  * @package Hashbox_Studio_V2
  */
 
+add_action( 'wp_head', static function () {
+    ?>
+    <style>
+        /* Size the sections above the measurement anchor before the browser scrolls to it. */
+        html:has(#measure:target) {
+            scroll-behavior: auto;
+        }
+        main:has(> #measure:target) > .hb-section:not(#measure ~ .hb-section) {
+            content-visibility: visible;
+        }
+        #measure:target {
+            scroll-margin-top: var(--hb-space-20);
+        }
+    </style>
+    <?php
+} );
+
 get_header();
 
 $page_url     = get_permalink();
@@ -30,12 +47,13 @@ $author_linkedin = hashbox_founder_linkedin();
 $author_bio      = '17 ปี Technical SEO + Performance Engineering · ดูแลงานวิเคราะห์และพัฒนาเว็บไซต์ พร้อมระบบติดตาม AI Overview / AI citation ของ Hashbox';
 
 $faqs = array(
-    array( 'q' => 'รับทำ AEO / GEO คืออะไร ต่างจาก SEO อย่างไร?', 'a' => 'AEO เน้นจัดเนื้อหาให้ตอบคำถามได้ชัด ส่วน GEO เน้นเพิ่มโอกาสที่ระบบสร้างคำตอบด้วย AI จะค้นพบและอ้างอิงเนื้อหา ทั้งสองมีงานทับซ้อนกับ SEO เช่น การเข้าถึงเว็บไซต์ ข้อมูลที่ถูกต้อง และเนื้อหาที่ตอบโจทย์ Hashbox ประเมินและลงมือปรับตามปัญหาจริง โดยไม่รับประกันอันดับหรือการถูก AI แนะนำ' ),
+    array( 'q' => 'AEO กับ GEO ต่างกันอย่างไร?', 'a' => 'AEO (Answer Engine Optimization) เน้นจัดเนื้อหาให้ระบบหยิบไปตอบคำถามได้ตรงประเด็น ส่วน GEO (Generative Engine Optimization) เน้นเพิ่มโอกาสให้ระบบสร้างคำตอบด้วย AI ค้นพบและอ้างอิงเนื้อหา ทั้งสองแนวทางใช้ร่วมกันได้ Hashbox วางขอบเขตงานร่วมกัน ประเมินและลงมือปรับตามปัญหาจริง โดยไม่รับประกันอันดับหรือการถูก AI แนะนำ' ),
+    array( 'q' => 'GEO ต่างจาก SEO อย่างไร?', 'a' => 'SEO มุ่งให้หน้าเว็บถูกจัดทำดัชนีและจัดอันดับในผลค้นหา ส่วน GEO มุ่งให้ระบบสร้างคำตอบด้วย AI ค้นพบและอ้างอิงเนื้อหา งานพื้นฐานทับซ้อนกัน เช่น การเข้าถึงเว็บไซต์ ข้อมูลที่ถูกต้อง และเนื้อหาที่ตอบโจทย์ แต่ตัวชี้วัดต่างกัน SEO ดูอันดับและการคลิก GEO ดูการถูกเอ่ยชื่อและการถูกอ้างลิงก์ในคำตอบ' ),
     array( 'q' => 'รวมการแก้เว็บไซต์ให้ด้วยหรือไม่?', 'a' => 'รับทั้งประเมินและลงมือแก้เว็บไซต์ โดยระบุหน้าที่แก้ รายการงาน ผู้รับผิดชอบ และเกณฑ์ตรวจรับก่อนเริ่ม เช่น โครงสร้างหน้า การเข้าถึงเนื้อหา ข้อมูลธุรกิจ ฟอร์ม และ Tracking งานสร้างเว็บใหม่ ย้ายระบบ หรือพัฒนาฟังก์ชันขนาดใหญ่เสนอราคาแยก ไม่รวมโดยอัตโนมัติในค่าดูแลรายเดือน' ),
     array( 'q' => 'เหมาะกับธุรกิจแบบไหน?', 'a' => 'เหมาะกับธุรกิจที่มีเว็บไซต์แล้ว ต้องการให้ลูกค้าค้นพบผ่าน Google และ AI Search และมีบริการหรือสินค้าที่ต้องการสร้างการสอบถามชัดเจน หากมีทีม SEO หรือทีมพัฒนาอยู่แล้ว เราสามารถแบ่งขอบเขตงานและวิธีตรวจรับร่วมกัน' ),
     array( 'q' => 'ทำ AEO / GEO ใช้เวลานานแค่ไหน?', 'a' => 'แยกเวลาลงมือแก้เว็บไซต์ออกจากเวลาที่ระบบค้นหาประมวลผลและเลือกอ้างอิง เรากำหนดรอบงานหลังตรวจเว็บและยืนยันสิทธิ์เข้าถึง ผลการค้นพบขึ้นกับหลายปัจจัยและเปลี่ยนแปลงได้ จึงไม่กำหนดวันรับประกันการปรากฏในคำตอบ AI' ),
-    array( 'q' => 'Hashbox วัดผลอย่างไร?', 'a' => 'กำหนดคำค้นและชุดคำถามเป้าหมายก่อนเริ่ม บันทึกวันที่ ประเทศ ภาษา แพลตฟอร์ม และ URL ที่ถูกอ้างอิง เปรียบเทียบภายใต้เงื่อนไขเดียวกัน ควบคู่กับ Traffic ฟอร์มที่ส่งสำเร็จ Lead ที่ผ่านการคัดกรอง และโอกาสขายใน CRM โดยแยกข้อมูลทดสอบและช่องทางโฆษณาออกจาก Referral' ),
-    array( 'q' => 'บริการราคาเท่าไหร่?', 'a' => 'SEO retainer ที่รวมงาน GEO เริ่มต้น 29,900 บาทต่อเดือน ไม่รวม VAT 7% โดยตกลงจำนวนหน้า เนื้อหา และงานแก้ไขก่อนเริ่ม งาน AEO/GEO แบบโปรเจกต์เสนอราคาหลังประเมินเว็บไซต์ ส่วนการสร้างเว็บใหม่ ย้ายระบบ และฟังก์ชันเพิ่มเติมเสนอราคาแยก' ),
+    array( 'q' => 'วัดผล AI Search และการที่แบรนด์ถูก AI อ้างอิงอย่างไร?', 'a' => 'Hashbox วัดผล AI Search แยกรายแพลตฟอร์มจากสัดส่วนคำตอบที่มีลิงก์อ้างอิงมายังเว็บไซต์ (Citation Rate) และส่วนแบ่งการถูกอ้างอิงเมื่อเทียบกับกลุ่มคู่แข่งที่กำหนด (Share of Voice) ทีมกำหนดคำค้นและชุดคำถามเป้าหมายก่อนเริ่ม บันทึกวันที่ ประเทศ ภาษา แพลตฟอร์ม และ URL ที่ถูกอ้างอิง เปรียบเทียบภายใต้เงื่อนไขเดียวกัน ควบคู่กับจำนวนการเข้าชมจากลิงก์แนะนำ ฟอร์มที่ส่งสำเร็จ ผู้สนใจที่ผ่านการคัดกรอง และโอกาสขาย โดยแยกข้อมูลโฆษณาและตัดข้อมูลทดสอบออก' ),
+    array( 'q' => 'บริการราคาเท่าไหร่?', 'a' => 'SEO retainer ที่รวมงาน GEO เริ่มต้น 29,900 บาทต่อเดือน ไม่รวม VAT 7% โดยตกลงจำนวนหน้า เนื้อหา และงานแก้ไขก่อนเริ่ม งาน AEO/GEO แบบโปรเจกต์เสนอราคาหลังประเมินเว็บไซต์ โดยราคาขึ้นกับจำนวนหน้า ความซับซ้อนของระบบ งานเนื้อหา และสิทธิ์เข้าถึงที่จำเป็นในการแก้ไข ส่วนการสร้างเว็บใหม่ ย้ายระบบ และฟังก์ชันเพิ่มเติมเสนอราคาแยก' ),
     array( 'q' => 'ต้องมี llms.txt หรือ Schema พิเศษหรือไม่?', 'a' => 'Google ไม่กำหนดไฟล์ AI หรือ Schema พิเศษสำหรับ AI Overviews / AI Mode เราตรวจการเข้าถึง การจัดทำดัชนี และความสอดคล้องของเนื้อหากับข้อมูลโครงสร้างตามความเหมาะสม llms.txt เป็นส่วนเสริมและไม่ได้รับประกันการถูกอ้างอิง' ),
     array( 'q' => 'ซื้อโฆษณาแล้ว AI จะแนะนำแบรนด์ในคำตอบด้วยหรือไม่?', 'a' => 'การซื้อพื้นที่โฆษณากับการถูกอ้างอิงในคำตอบเป็นคนละส่วน ChatGPT Ads ไม่ได้เปลี่ยนคำตอบของ ChatGPT บริการ AEO/GEO นี้เน้นปรับเว็บไซต์และเนื้อหา ไม่ใช่การซื้อสิทธิ์ให้ AI แนะนำแบรนด์' ),
     array( 'q' => 'ก่อนนัดประเมินต้องเตรียมอะไร?', 'a' => 'ส่งเว็บไซต์ บริการหรือสินค้าที่ต้องการขาย และปัญหาที่อยากแก้ หากมีงบประมาณ ช่วงเริ่มงาน หรือทีมที่ดูแลเว็บอยู่แล้ว สามารถแจ้งเพิ่มได้ เรายืนยันขอบเขตงานและราคาให้เห็นก่อนตัดสินใจว่าจ้าง' ),
@@ -57,11 +75,17 @@ $platforms = array(
     array( 'Claude', 'ตรวจในเงื่อนไขที่มีการค้นเว็บและบันทึกแหล่งอ้างอิง ผลแต่ละรอบอาจต่างกันและไม่ใช่การรับประกันการค้นพบของผู้ใช้ทุกคน' ),
 );
 
+$compare = array(
+    array( 'SEO', 'ให้หน้าเว็บถูกจัดทำดัชนีและจัดอันดับในผลค้นหา', 'โครงสร้างเว็บ เนื้อหา ลิงก์ภายใน ความเร็ว', 'อันดับ การแสดงผล และการคลิกใน Search Console' ),
+    array( 'AEO', 'จัดเนื้อหาให้ระบบหยิบไปตอบคำถามได้ตรงประเด็น', 'ตอบก่อนในย่อหน้าแรก FAQ และข้อมูลที่ตรวจย้อนได้', 'คำถามที่หน้าของคุณถูกหยิบไปตอบ' ),
+    array( 'GEO', 'เพิ่มโอกาสให้ระบบสร้างคำตอบด้วย AI ค้นพบและอ้างอิงเนื้อหา', 'การเข้าถึงของบอต ข้อมูลธุรกิจที่ตรงกัน แหล่งอ้างอิงภายนอก', 'การถูกเอ่ยชื่อ การถูกใส่ลิงก์ และส่วนแบ่งการถูกอ้างแยกตาม AI' ),
+);
+
 $kpis = array(
-    array( 'AI Visibility', 'แบรนด์ปรากฏในคำตอบกี่ % ของ prompt ชุดเดียวกัน แยกตาม AI' ),
-    array( 'Brand Mentions', 'จำนวนครั้งที่ AI เอ่ยชื่อแบรนด์ — เอ่ยถึง / อ้างอิงลิงก์' ),
+    array( 'AI Visibility', 'สัดส่วนคำตอบที่มีชื่อแบรนด์หรือลิงก์ไปยังเว็บไซต์ แยกตามแพลตฟอร์ม' ),
+    array( 'Brand Mentions', 'จำนวนครั้งที่ AI เอ่ยชื่อแบรนด์ โดยบันทึกลิงก์อ้างอิงแยกต่างหาก' ),
     array( 'AI Overview Citations', 'คีย์เวิร์ดเป้าหมายที่ AI Overview อ้างอิงหน้าเว็บของคุณ' ),
-    array( 'AI Share of Voice', 'สัดส่วนการถูกอ้างอิงของคุณเทียบคู่แข่งในคำเดียวกัน' ),
+    array( 'AI Share of Voice', 'ส่วนแบ่งการถูกอ้างอิงเทียบกับกลุ่มคู่แข่งที่กำหนด ในชุดคำถามและแพลตฟอร์มเดียวกัน' ),
     array( 'แหล่งที่ AI อ้างอิง', 'โดเมนไหนถูก AI ใช้แทนคุณ — บอกว่าต้องไปอยู่ที่ไหน' ),
     array( 'Traffic → Lead', 'แยก Referral กับโฆษณา ตัดข้อมูลทดสอบ และติดตามฟอร์มสำเร็จ นัดหมาย และโอกาสขายใน CRM' ),
 );
@@ -104,7 +128,7 @@ $kpis = array(
         <div class="hb-answer-box" style="padding:var(--hb-space-6);border-left:4px solid var(--hb-accent-blue,#2563EB);background:var(--hb-surface-2,#1E1E2A);border-radius:var(--hb-radius-md,8px);">
             <span class="hb-eyebrow" style="color:var(--hb-accent-blue-soft,#818CF8);">สรุปสั้นๆ</span>
             <p class="hb-lead" style="margin-top:var(--hb-space-3);font-weight:500;">
-                <strong>AEO/GEO คือการปรับเว็บไซต์และข้อมูลธุรกิจให้ระบบค้นหาเข้าถึงและเข้าใจได้ชัด เพิ่มโอกาสถูกนำไปอ้างอิงในคำตอบ</strong> — เราเริ่มจากประเมิน ลงมือแก้ตามขอบเขต แล้ววัดผลต่อถึงการติดต่อ การปรากฏในคำตอบ AI เปลี่ยนได้และไม่สามารถรับประกันผล
+                <strong>รับทำ AI Search คือบริการของ Hashbox สำหรับธุรกิจที่มีเว็บไซต์แล้ว โดยประเมินและปรับเว็บไซต์ เนื้อหา และข้อมูลธุรกิจ เพื่อเพิ่มโอกาสให้ AI ค้นพบและอ้างอิง</strong> AEO เน้นจัดเนื้อหาให้ตอบคำถามได้ตรงประเด็น ส่วน GEO เน้นเพิ่มโอกาสให้ระบบสร้างคำตอบด้วย AI อ้างอิงเนื้อหา Hashbox ลงมือแก้ตามขอบเขตที่ตกลง ติดตามผลแยกรายแพลตฟอร์ม และวัดการติดต่อที่เกิดขึ้น การปรากฏในคำตอบ AI เปลี่ยนได้ จึงไม่รับประกันอันดับหรือการถูกแนะนำ
             </p>
         </div>
     </div>
@@ -159,34 +183,20 @@ $kpis = array(
     </div>
 </section>
 
-<section class="hb-section" id="platforms">
-    <div class="hb-container">
-        <div class="hb-section__head">
-            <span class="hb-eyebrow">ครอบคลุม</span>
-            <h2 class="hb-h2">เลือกแพลตฟอร์มและชุดคำถามให้ตรงกับลูกค้าของคุณ</h2>
-        </div>
-        <div class="hb-bento">
-            <?php foreach ( $platforms as $p ) : ?>
-            <div class="hb-bento__cell hb-bento__cell--c2">
-                <h3 class="hb-h3"><?php echo esc_html( $p[0] ); ?></h3>
-                <p class="hb-body"><?php echo esc_html( $p[1] ); ?></p>
-            </div>
-            <?php endforeach; ?>
-            <div class="hb-bento__cell hb-bento__cell--c2">
-                <h3 class="hb-h3">เริ่มจากเช็คเว็บของคุณ</h3>
-                <p class="hb-body"><?php if ( $has_checker ) : ?>ใส่ URL ใน <a href="<?php echo esc_url( $checker_url ); ?>">GEO Readiness Checker</a> เพื่อดูรายการตรวจความพร้อมทางเทคนิคเบื้องต้น ฟรี ไม่ต้องลงทะเบียน คะแนนไม่ใช่โอกาสถูก AI อ้างอิง<?php else : ?>ส่ง URL มาที่ฟอร์มด้านล่าง เราตรวจให้ว่าหน้าไหนพร้อมถูก AI อ้างอิง และตอนนี้ AI ดึงใครแทนคุณ<?php endif; ?></p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="hb-section hb-section--surface" id="measure">
     <div class="hb-container">
         <div class="hb-section__head">
             <span class="hb-eyebrow">วิธีวัดผล</span>
-            <h2 class="hb-h2">Hashbox วัดผล AI Search อย่างไร — 6 ตัวชี้วัด</h2>
-            <p class="hb-section__sub">ดูการกล่าวถึงและลิงก์อ้างอิงควบคู่กับการสอบถามและโอกาสขาย ไม่ใช้คะแนนความพร้อมแทนผลลัพธ์ธุรกิจ</p>
+            <h2 class="hb-h2">Hashbox วัดผล AI Search อย่างไร?</h2>
+            <p class="hb-section__sub">Hashbox วัดการถูก AI อ้างอิงแยกรายแพลตฟอร์มด้วยอัตราการถูกอ้างอิง (Citation Rate) และส่วนแบ่งการถูกอ้างอิงเทียบคู่แข่ง (Share of Voice) แล้วติดตามการสอบถามและโอกาสขายแยกจากผลการอ้างอิง</p>
         </div>
+        <dl class="hb-body" style="margin-bottom:var(--hb-space-6);">
+            <dt><strong>อัตราการถูกอ้างอิง (Citation Rate)</strong></dt>
+            <dd>คิดเป็นเปอร์เซ็นต์จาก (จำนวนคำตอบที่มีลิงก์มายังโดเมนของคุณ ÷ จำนวนคำตอบที่วัดได้ทั้งหมด) × 100 ใช้ชุดคำถามและแพลตฟอร์มเดียวกัน คำตอบที่ได้จริงแต่ไม่มีลิงก์มายังเว็บยังอยู่ในตัวหาร ส่วนรอบที่ตอบผิดพลาดหรือไม่ได้คำตอบให้บันทึกแยก</dd>
+            <dt><strong>ส่วนแบ่งการถูกอ้างอิง (Share of Voice)</strong></dt>
+            <dd>คิดเป็นเปอร์เซ็นต์จาก (จำนวนครั้งที่โดเมนของคุณถูกอ้างอิง ÷ จำนวนครั้งที่โดเมนของคุณและคู่แข่งในกลุ่มถูกอ้างอิงรวมกัน) × 100 กำหนดกลุ่มคู่แข่งก่อนเริ่มวัด แล้วนับในชุดคำถามและแพลตฟอร์มเดียวกัน หากไม่มีการอ้างอิงในกลุ่มจะยังคำนวณส่วนแบ่งไม่ได้</dd>
+        </dl>
+        <p class="hb-body" style="margin-bottom:var(--hb-space-6);">สูตร ตัวหาร และข้อจำกัดของแต่ละตัวชี้วัดอธิบายไว้ใน <a href="<?php echo esc_url( home_url( '/ai-search-metrics-thailand-2026/' ) ); ?>">AI Search Metrics มีอะไรบ้าง</a></p>
         <div class="hb-bento">
             <?php foreach ( $kpis as $i => $k ) : ?>
             <div class="hb-bento__cell hb-bento__cell--c2">
@@ -210,25 +220,80 @@ $kpis = array(
             <li>บันทึกชุดคำถาม เงื่อนไขทดสอบ และ URL ต้นทาง เพื่อเทียบผลแต่ละรอบ</li>
             <li>แยก Lead จาก Referral และโฆษณา พร้อมตัดข้อมูลทดสอบก่อนประเมินความคุ้มค่า</li>
         </ul>
+        <p class="hb-body">ขั้นตอนเก็บคำตอบและตัวหารของแต่ละตัวชี้วัดดูได้ใน <a href="<?php echo esc_url( home_url( '/ai-search-metrics-thailand-2026/' ) ); ?>">คู่มือวัดผล AI Search</a></p>
         <p class="hb-body">การซื้อโฆษณาไม่ได้ซื้อสิทธิ์ให้ AI แนะนำแบรนด์ในคำตอบ ดู <a href="https://help.openai.com/en/articles/20001047-ads-in-chatgpt">คำอธิบายเรื่องโฆษณาของ OpenAI</a></p>
     </div>
 </section>
 
-<section class="hb-section hb-section--surface" id="sample-report">
+<section class="hb-section" id="sample-report">
     <div class="hb-container hb-container--md">
         <div class="hb-section__head">
             <span class="hb-eyebrow">ตัวอย่างรูปแบบรายงาน</span>
-            <h2 class="hb-h2">ดูหลักฐานและสิ่งที่ควรแก้ในรายงานเดียวกัน</h2>
-            <p class="hb-section__sub">โครงสร้างตัวอย่างด้านล่างยังไม่ใช่ผลตรวจจริงของลูกค้า ข้อมูลจริงจะระบุชุดคำค้น วันที่ตรวจ และแหล่งอ้างอิงเพื่อย้อนตรวจได้</p>
+            <h2 class="hb-h2">รายงาน AI Search มีข้อมูลอะไรบ้าง?</h2>
+            <p class="hb-section__sub">ตัวอย่างนี้แสดงหัวข้อในรายงาน AI Search ได้แก่ ชุดคำถาม วันที่ตรวจ แหล่งอ้างอิง และรายการที่ควรแก้ ผลของลูกค้าต้องอ้างอิงข้อมูลจากรอบตรวจจริง</p>
         </div>
         <dl class="hb-body">
-            <dt><strong>คำค้น / Prompt</strong></dt><dd>[คำถามที่ลูกค้าใช้ค้นหาบริการของธุรกิจ]</dd>
-            <dt><strong>วันที่และเงื่อนไขตรวจ</strong></dt><dd>[วัน เวลา เขตเวลา ประเทศ ภาษา และแพลตฟอร์ม]</dd>
-            <dt><strong>ผลที่พบและแหล่งอ้างอิง</strong></dt><dd>[พบแบรนด์ / ไม่พบ / ไม่แสดงคำตอบ AI] พร้อม [URL ต้นทางและหลักฐานของรอบตรวจ]</dd>
-            <dt><strong>สิ่งที่ควรปรับปรุง</strong></dt><dd>[หน้าที่เกี่ยวข้อง ประเด็นที่ขาด และงานที่ควรทำก่อน พร้อมเหตุผล]</dd>
-            <dt><strong>การตรวจรอบถัดไป</strong></dt><dd>[ใช้คำถามและเงื่อนไขเดิม เปรียบเทียบผล พร้อมดูการสอบถามที่เกิดขึ้นจริง]</dd>
+            <dt><strong>คำค้น / Prompt</strong></dt><dd>คำถามที่ลูกค้าใช้ค้นหาบริการของธุรกิจ</dd>
+            <dt><strong>วันที่และเงื่อนไขตรวจ</strong></dt><dd>วัน เวลา เขตเวลา ประเทศ ภาษา และแพลตฟอร์ม</dd>
+            <dt><strong>ผลที่พบและแหล่งอ้างอิง</strong></dt><dd>สถานะการพบแบรนด์ การแสดงคำตอบ AI และ URL แหล่งอ้างอิงที่พบในรอบตรวจ</dd>
+            <dt><strong>สิ่งที่ควรปรับปรุง</strong></dt><dd>หน้าที่เกี่ยวข้อง ประเด็นที่ขาด และงานที่ควรทำก่อน พร้อมเหตุผล</dd>
+            <dt><strong>การตรวจรอบถัดไป</strong></dt><dd>เปรียบเทียบด้วยคำถามและเงื่อนไขเดิม พร้อมดูการสอบถามที่เกิดขึ้นจริง</dd>
         </dl>
         <p class="hb-body">การปรากฏในคำตอบ AI เปลี่ยนได้และไม่สามารถรับประกันผลได้ ดู <a href="https://developers.google.com/search/docs/appearance/ai-features">แนวทาง Google Search Central</a></p>
+    </div>
+</section>
+
+<section class="hb-section hb-section--surface" id="difference">
+    <div class="hb-container hb-container--md">
+        <div class="hb-section__head">
+            <span class="hb-eyebrow">ความต่าง</span>
+            <h2 class="hb-h2" id="ai-search-difference-title">AEO, GEO และ SEO ต่างกันอย่างไร?</h2>
+            <p class="hb-section__sub">SEO ช่วยให้หน้าเว็บถูกค้นพบในผลการค้นหา AEO จัดเนื้อหาให้ระบบหยิบไปตอบคำถามได้ตรงประเด็น ส่วน GEO เพิ่มโอกาสให้ระบบสร้างคำตอบด้วย AI อ้างอิงเนื้อหา ทั้งสามใช้พื้นฐานร่วมกัน ได้แก่ เว็บไซต์ที่เข้าถึงได้ ข้อมูลที่ถูกต้อง และเนื้อหาที่ตอบโจทย์</p>
+        </div>
+        <div role="region" aria-labelledby="ai-search-difference-title" tabindex="0" style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:var(--hb-text-sm);min-width:640px;">
+                <thead>
+                    <tr>
+                        <th scope="col" style="text-align:left;padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);font-weight:600;position:sticky;left:0;z-index:1;background:var(--hb-surface-1);">แนวทาง</th>
+                        <th scope="col" style="text-align:left;padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);font-weight:600;">เป้าหมาย</th>
+                        <th scope="col" style="text-align:left;padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);font-weight:600;">งานหลัก</th>
+                        <th scope="col" style="text-align:left;padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);font-weight:600;">วัดจาก</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ( $compare as $row ) : ?>
+                        <tr>
+                            <th scope="row" style="text-align:left;padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);font-weight:600;color:var(--hb-text);position:sticky;left:0;z-index:1;background:var(--hb-surface-1);"><?php echo esc_html( $row[0] ); ?></th>
+                            <td style="padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text);"><?php echo esc_html( $row[1] ); ?></td>
+                            <td style="padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);"><?php echo esc_html( $row[2] ); ?></td>
+                            <td style="padding:var(--hb-space-3) var(--hb-space-4);border-bottom:1px solid var(--hb-border);color:var(--hb-text-muted);"><?php echo esc_html( $row[3] ); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <p class="hb-body" style="margin-top:var(--hb-space-5);">อ่านนิยามเต็มได้ที่ <a href="<?php echo esc_url( home_url( '/aeo-คืออะไร-2026/' ) ); ?>">AEO คืออะไร</a> และ <a href="<?php echo esc_url( home_url( '/geo-ai-search-optimization-2026/' ) ); ?>">GEO คืออะไร</a></p>
+    </div>
+</section>
+
+<section class="hb-section" id="platforms">
+    <div class="hb-container">
+        <div class="hb-section__head">
+            <span class="hb-eyebrow">ครอบคลุม</span>
+            <h2 class="hb-h2">เลือกแพลตฟอร์มและชุดคำถามให้ตรงกับลูกค้าของคุณ</h2>
+        </div>
+        <div class="hb-bento">
+            <?php foreach ( $platforms as $p ) : ?>
+            <div class="hb-bento__cell hb-bento__cell--c2">
+                <h3 class="hb-h3"><?php echo esc_html( $p[0] ); ?></h3>
+                <p class="hb-body"><?php echo esc_html( $p[1] ); ?></p>
+            </div>
+            <?php endforeach; ?>
+            <div class="hb-bento__cell hb-bento__cell--c2">
+                <h3 class="hb-h3">เริ่มจากเช็คเว็บของคุณ</h3>
+                <p class="hb-body"><?php if ( $has_checker ) : ?>ใส่ URL ใน <a href="<?php echo esc_url( $checker_url ); ?>">GEO Readiness Checker</a> เพื่อดูรายการตรวจความพร้อมทางเทคนิคเบื้องต้น ฟรี ไม่ต้องลงทะเบียน คะแนนไม่ใช่โอกาสถูก AI อ้างอิง<?php else : ?>ส่ง URL ผ่านปุ่มนัดประเมินเพื่อให้ทีมตรวจความพร้อมของเว็บไซต์และแหล่งอ้างอิงที่พบในชุดคำถามเป้าหมาย<?php endif; ?></p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -356,7 +421,7 @@ hashbox_jsonld( array(
     'itemListElement' => array(
         array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => home_url( '/' ) ),
         array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => $services_url ),
-        array( '@type' => 'ListItem', 'position' => 3, 'name' => 'รับทำ AI Search (GEO)', 'item' => $page_url ),
+        array( '@type' => 'ListItem', 'position' => 3, 'name' => 'รับทำ AI Search', 'item' => $page_url ),
     ),
 ) );
 

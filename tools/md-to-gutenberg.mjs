@@ -115,7 +115,9 @@ while (i < body.length) {
   }
 
   // --- ตาราง
-  if (line.trim().startsWith('|')) {
+  const stickyFirstColumn = line.trim() === '<!-- sticky-first-column -->' && body[i + 1]?.trim().startsWith('|');
+  if (stickyFirstColumn || line.trim().startsWith('|')) {
+    if (stickyFirstColumn) i++;
     const rows = [];
     while (i < body.length && body[i].trim().startsWith('|')) { rows.push(body[i].trim()); i++; }
     const cells = (r) => r.split('|').slice(1, -1).map((c) => c.trim());
@@ -123,8 +125,11 @@ while (i < body.length) {
     const data = rows.slice(2).map(cells);                         // ข้ามแถวเส้นคั่น
     const th = head.map((c) => `<th>${inline(c)}</th>`).join('');
     const tb = data.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+    const className = stickyFirstColumn ? 'hb-table--sticky-first' : '';
+    const attrs = className ? ' ' + attrJson({ className }) : '';
+    const figureClass = className ? 'wp-block-table ' + className : 'wp-block-table';
     out.push(
-      `<!-- wp:table -->\n<figure class="wp-block-table"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></figure>\n<!-- /wp:table -->`,
+      `<!-- wp:table${attrs} -->\n<figure class="${figureClass}"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></figure>\n<!-- /wp:table -->`,
     );
     continue;
   }
