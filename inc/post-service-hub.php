@@ -118,6 +118,24 @@ function hashbox_post_service_hub_key( $slug, $category_slug ) {
 }
 
 /**
+ * Hero-button label for a post. Defaults to the hub's own button text. A post
+ * listed here gets a service-name anchor instead (one post, one place), used to
+ * keep the guide and the service page from competing for the same query.
+ * Evidence: GSC 10-18 Dec 2026, "ที่ปรึกษา ai สำหรับธุรกิจ" — guide 32 impressions at
+ * rank 6.7 vs service page 15 at 27.0.
+ */
+function hashbox_post_service_hub_hero_label( $hub, $slug ) {
+    $slug      = rawurldecode( (string) $slug );
+    $overrides = array(
+        'ai-solution-consulting-guide-2026' => 'ที่ปรึกษา AI สำหรับธุรกิจ',
+    );
+    if ( isset( $overrides[ $slug ] ) && isset( $hub['key'] ) && 'ai-consulting' === $hub['key'] ) {
+        return $overrides[ $slug ];
+    }
+    return isset( $hub['button'] ) ? $hub['button'] : '';
+}
+
+/**
  * Hub for a post, with an absolute `url`. null for pages on the article
  * layout and posts outside the mapped categories.
  */

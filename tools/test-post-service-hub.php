@@ -53,4 +53,9 @@ foreach ( $cases as $c ) {
         hub_expect( array_key_exists( $c[2], hashbox_service_hubs() ), "map returns unknown hub {$c[2]}" );
     }
 }
+// hero-button anchor override: the AI consulting guide only (2026-12-21)
+$ai_hub = array( 'key' => 'ai-consulting', 'button' => 'ดูบริการที่ปรึกษา AI' );
+hub_expect( 'ที่ปรึกษา AI สำหรับธุรกิจ' === hashbox_post_service_hub_hero_label( $ai_hub, 'ai-solution-consulting-guide-2026' ), 'guide hero label must be the service name' );
+hub_expect( 'ดูบริการที่ปรึกษา AI' === hashbox_post_service_hub_hero_label( $ai_hub, 'ai-transformation-คือ-2026' ), 'other ai-consulting posts keep the hub button' );
+hub_expect( 'ดูบริการที่ปรึกษา AI' === hashbox_service_hubs()['ai-consulting']['button'], 'hub button text itself stays unchanged' );
 echo "Post service hub: slug overrides, category defaults, encoded slugs and hub completeness passed.\n";
