@@ -53,7 +53,7 @@ $brief_metrics  = $t['brief_metrics'];
                     <div class="hb-post__hero-actions" aria-label="Article actions">
                         <a class="hb-btn hb-btn--gradient" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php echo esc_html( $t['cta_primary'] ); ?></a>
                         <?php $service_hub = hashbox_post_service_hub(); ?>
-                        <a class="hb-btn hb-btn--outline" href="<?php echo esc_url( $service_hub ? $service_hub['url'] : home_url( '/services/' ) ); ?>"><?php echo esc_html( $service_hub ? $service_hub['button'] : $t['cta_services'] ); ?></a>
+                        <a class="hb-btn hb-btn--outline" href="<?php echo esc_url( $service_hub ? $service_hub['url'] : home_url( '/services/' ) ); ?>"><?php echo esc_html( $service_hub ? hashbox_post_service_hub_hero_label( $service_hub, get_post_field( 'post_name', get_the_ID() ) ) : $t['cta_services'] ); ?></a>
                     </div>
                 </div>
 
